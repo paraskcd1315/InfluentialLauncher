@@ -83,7 +83,7 @@ private fun TogglePages(
                 verticalArrangement = Arrangement.spacedBy(InfSpacing.s4),
                 modifier = Modifier
                     .height(pageHeight)
-                    .padding(start = InfSpacing.s5, end = ControlCenterMetrics.gridEnd)
+                    .padding(start = InfSpacing.s5, end = if (pages.size > 1) ControlCenterMetrics.gridEnd else InfSpacing.s5)
             ) {
                 pages[page].chunked(ControlCenterMetrics.columns).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(InfSpacing.s3)) {

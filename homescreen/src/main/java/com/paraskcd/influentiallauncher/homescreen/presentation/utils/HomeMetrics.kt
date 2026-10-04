@@ -23,6 +23,7 @@ object HomeMetrics {
     val minCellWidth = 60.dp
     val minCellHeight = 72.dp
     val maxCellHeight = 104.dp
+    val rowTarget = 100.dp
     val cellInset = 4.dp
     const val labelLineFallback = 1.45f
     val labelGap = 12.dp

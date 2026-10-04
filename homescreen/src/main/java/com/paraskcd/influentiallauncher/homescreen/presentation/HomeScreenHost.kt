@@ -109,7 +109,6 @@ fun HomeScreenHost(
     val taskbarIds by viewModel.taskbarIds.collectAsStateWithLifecycle()
     val signals by viewModel.signals.collectAsStateWithLifecycle()
     val showLabels by viewModel.showLabels.collectAsStateWithLifecycle()
-    val hiddenHeaders by viewModel.hiddenHeaders.collectAsStateWithLifecycle()
     val iconStyle by viewModel.iconStyle.collectAsStateWithLifecycle()
     var iconApp by remember { mutableStateOf<LauncherApp?>(null) }
     val current = state ?: return
@@ -129,7 +128,9 @@ fun HomeScreenHost(
             maxCellHeightPx = HomeMetrics.maxCellHeight.toPx()
         )
     }
-    val grid = HomeGrid.fit(insets.horizontal(areaSize), density, landscape, hiddenHeaders)
+    val fitted = HomeGrid.fit(insets.horizontal(areaSize), density, landscape)
+    val noRoom = fitted.rows == 0
+    val grid = if (noRoom) fitted.copy(rows = 1) else fitted
     val visual = remember(pages, grid) { HomePaging.visualPages(pages, grid.capacity) }
     val homeVisual = visual.indexOfFirst { it.page.id == pages.getOrNull(current.homeIndex)?.id }.coerceAtLeast(0)
     val pageCount = visual.size + if (wiggling) 1 else 0
@@ -228,6 +229,7 @@ fun HomeScreenHost(
                 .dragAndDropTarget(shouldStartDragAndDrop = { AppDrag.payloadOf(it.toAndroidDragEvent()) != null }, target = dropTarget)
                 .pointerInput(Unit) { with(gestures) { detect() } }
         ) {
+            if (noRoom) return@Box
             if (overviewProgress > 0f) {
                 PageOverview(
                     pages = visual,
@@ -283,7 +285,7 @@ fun HomeScreenHost(
                 }
             }
         }
-        if (!overview && pageCount > 1) {
+        if (!noRoom && !overview && pageCount > 1) {
             PageDots(count = pageCount, current = pager.currentPage, modifier = Modifier.align(Alignment.CenterHorizontally))
         }
     }

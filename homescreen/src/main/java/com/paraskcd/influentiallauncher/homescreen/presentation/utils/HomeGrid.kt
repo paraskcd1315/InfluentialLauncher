@@ -16,15 +16,15 @@ data class HomeGrid(val columns: Int, val rows: Int) {
 
         fun preferred(landscape: Boolean): HomeGrid = if (landscape) Landscape else Portrait
 
-        fun fit(area: IntSize, density: Density, landscape: Boolean, hiddenHeaders: Int = 0): HomeGrid {
+        fun fit(area: IntSize, density: Density, landscape: Boolean): HomeGrid {
             val preferred = preferred(landscape)
             if (area.width <= 0 || area.height <= 0) return preferred
             val (minWidth, minHeight) = with(density) { HomeMetrics.minCellWidth.toPx() to HomeMetrics.minCellHeight.toPx() }
+            val rowTarget = with(density) { HomeMetrics.rowTarget.toPx() }
             val fitting = (area.height / minHeight).toInt()
-            val rows = preferred.rows + if (landscape) 0 else hiddenHeaders
             return HomeGrid(
                 columns = (area.width / minWidth).toInt().coerceIn(1, preferred.columns),
-                rows = rows.coerceAtMost(fitting).coerceAtLeast(1)
+                rows = (area.height / rowTarget).toInt().coerceAtMost(fitting).coerceAtLeast(0)
             )
         }
     }
