@@ -31,8 +31,8 @@ android {
 
     defaultConfig {
         applicationId = "com.paraskcd.influentiallauncher"
-        versionCode = 56
-        versionName = "2.12.9"
+        versionCode = 57
+        versionName = "2.12.10"
         resValue("string", "app_name", "Influential Launcher")
     }
 

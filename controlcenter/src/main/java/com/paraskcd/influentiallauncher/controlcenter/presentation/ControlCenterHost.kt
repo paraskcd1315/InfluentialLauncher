@@ -7,6 +7,7 @@ import android.view.Gravity
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.height
@@ -66,9 +67,10 @@ fun ControlCenterHost(
     InfWindow(
         cornerRadius = ControlCenterMetrics.cornerRadius,
         onDismissRequest = onClose,
-        gravity = if (fromTop) Gravity.TOP or Gravity.START else Gravity.BOTTOM or Gravity.END,
-        offsetX = offsetX,
+        gravity = if (fromTop) Gravity.TOP or Gravity.START else Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL,
+        offsetX = if (fromTop) offsetX else 0.dp,
         offsetY = offsetY,
+        widthFraction = if (fromTop) null else widthFraction,
         visible = shown,
         focusable = true
     ) {
@@ -79,7 +81,7 @@ fun ControlCenterHost(
         )
         Box(
             modifier = Modifier
-                .width(width)
+                .then(if (fromTop) Modifier.width(width) else Modifier.fillMaxWidth())
                 .heightIn(max = maxHeight)
                 .graphicsLayer {
                     val rise = (1f - progress) * size.height * ControlCenterMetrics.riseFraction
