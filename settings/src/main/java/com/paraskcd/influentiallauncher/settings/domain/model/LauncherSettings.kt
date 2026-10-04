@@ -14,6 +14,7 @@ data class LauncherSettings(
     val showStartButton: Boolean = true,
     val showSearchPill: Boolean = true,
     val showStatusPill: Boolean = true,
+    val showSystemStatusBar: Boolean = true,
     val tintPanels: Boolean = false,
     val showRunningDots: Boolean = true,
     val showBadges: Boolean = true

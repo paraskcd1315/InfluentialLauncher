@@ -49,6 +49,7 @@ class DataStoreSettingsStore @Inject constructor(
             preferences[ShowStartButton] = next.showStartButton
             preferences[ShowSearchPill] = next.showSearchPill
             preferences[ShowStatusPill] = next.showStatusPill
+            preferences[ShowSystemStatusBar] = next.showSystemStatusBar
             preferences[TintPanels] = next.tintPanels
             preferences[ShowRunningDots] = next.showRunningDots
             preferences[ShowBadges] = next.showBadges
@@ -68,6 +69,7 @@ class DataStoreSettingsStore @Inject constructor(
             showStartButton = this[ShowStartButton] ?: defaults.showStartButton,
             showSearchPill = this[ShowSearchPill] ?: defaults.showSearchPill,
             showStatusPill = this[ShowStatusPill] ?: defaults.showStatusPill,
+            showSystemStatusBar = this[ShowSystemStatusBar] ?: defaults.showSystemStatusBar,
             tintPanels = this[TintPanels] ?: defaults.tintPanels,
             showRunningDots = this[ShowRunningDots] ?: defaults.showRunningDots,
             showBadges = this[ShowBadges] ?: defaults.showBadges
@@ -86,6 +88,7 @@ class DataStoreSettingsStore @Inject constructor(
         val ShowStartButton = booleanPreferencesKey("show_start_button")
         val ShowSearchPill = booleanPreferencesKey("show_search_pill")
         val ShowStatusPill = booleanPreferencesKey("show_status_pill")
+        val ShowSystemStatusBar = booleanPreferencesKey("show_system_status_bar")
         val TintPanels = booleanPreferencesKey("tint_panels")
         val ShowRunningDots = booleanPreferencesKey("show_running_dots")
         val ShowBadges = booleanPreferencesKey("show_badges")

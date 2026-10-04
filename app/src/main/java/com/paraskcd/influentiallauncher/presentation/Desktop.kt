@@ -62,6 +62,9 @@ import androidx.core.content.ContextCompat
 import androidx.core.util.Consumer
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.runtime.collectAsState
+import com.paraskcd.influentiallauncher.infrastructure.SystemStatusIcons
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.paraskcd.influentiallauncher.clock.presentation.ClockHeader
@@ -248,8 +251,20 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
         controlOpen = false
         hiddenFor = DesktopAction.App
     }
-    val systemBarShown = startShown || homeOverview || fade.value <= DesktopMetrics.searchStatusBarAlpha
+    val homeStatusMode = when {
+        !desktopSettings.showSystemStatusBar -> null
+        !desktopSettings.showClock && !desktopSettings.showStatusPill -> SystemStatusIcons.Mode.Everything
+        !desktopSettings.showClock -> SystemStatusIcons.Mode.ClockOnly
+        !desktopSettings.showStatusPill -> SystemStatusIcons.Mode.IconsOnly
+        else -> null
+    }
+    val systemBarShown = startShown || homeOverview || fade.value <= DesktopMetrics.searchStatusBarAlpha || homeStatusMode != null
     LaunchedEffect(systemBarShown) { DialogWindowSetup.setStatusBar(activity.window, visible = systemBarShown) }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+    LaunchedEffect(homeStatusMode, startShown, homeOverview, resumed) {
+        viewModel.showStatusIcons(homeStatusMode.takeIf { resumed && !startShown && !homeOverview })
+    }
     val landscape = isLandscape()
     var headerHeight by remember { mutableStateOf(0.dp) }
     val layoutDirection = LocalLayoutDirection.current
