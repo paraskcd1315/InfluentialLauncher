@@ -266,6 +266,8 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
     val gridInk = rememberWallpaperInk(gridBounds, windowSize)
     val pillTop = statusTop + DesktopMetrics.windowGap
     val belowPill = pillTop + StatusBarLayout.height + DesktopMetrics.windowGap
+    val searchPillShown = desktopSettings.showSearchPill && searchAvailable.value
+    val pillRow = if (searchPillShown || desktopSettings.showStatusPill) StatusBarLayout.height + DesktopMetrics.windowGap else 0.dp
     val introZoom = if (introPlaying) 1f - fade.value else 0f
     val chrome by animateFloatAsState(
         targetValue = if (homeOverview) 0f else 1f,
@@ -418,7 +420,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
                         headerShown -> headerHeight + DesktopMetrics.windowGap
                         else -> statusTop + DesktopMetrics.windowGap
                     },
-                    bottom = if (landscape) landscapeGridMargin else aboveTaskbar + StatusBarLayout.height + DesktopMetrics.windowGap
+                    bottom = if (landscape) landscapeGridMargin else aboveTaskbar + pillRow
                 )
                 .onGloballyPositioned { gridBounds = it.boundsInWindow() }
                 .graphicsLayer {
@@ -443,7 +445,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
     StatusBarHost(
         offsetX = taskbarEdge,
         offsetY = if (landscape) pillTop else aboveTaskbar,
-        visible = !startShown && !barsHidden && !homeOverview,
+        visible = desktopSettings.showStatusPill && !startShown && !barsHidden && !homeOverview,
         alpha = chromeAlpha,
         active = controlOpen && controlsReady,
         onClick = { if (controlsReady) controlOpen = !controlOpen else NotificationShade.expandSettings(activity) },
@@ -453,7 +455,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
     SearchPillHost(
         offsetX = taskbarEdge,
         offsetY = if (landscape) navigationBottom + DesktopMetrics.windowGap else aboveTaskbar,
-        visible = searchAvailable.value && !startShown && !barsHidden && !homeOverview,
+        visible = searchPillShown && !startShown && !barsHidden && !homeOverview,
         onClick = {
             controlOpen = false
             hiddenFor = DesktopAction.Search
@@ -464,7 +466,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
     ControlCenterHost(
         open = controlOpen && !hidden,
         offsetX = taskbarEdge,
-        offsetY = if (landscape) belowPill else aboveTaskbar + StatusBarLayout.height + DesktopMetrics.windowGap,
+        offsetY = if (landscape) belowPill else aboveTaskbar + pillRow,
         widthFraction = TaskbarLayout.widthFraction,
         onClose = { controlOpen = false },
         fromTop = landscape,
@@ -477,7 +479,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
         open = startShown && !hidden,
         swipe = startSwipe,
         tabsOffsetY = aboveTaskbar,
-        bottomOffset = aboveTaskbar + StatusBarLayout.height + DesktopMetrics.windowGap,
+        bottomOffset = aboveTaskbar + pillRow,
         endOffset = aboveTaskbar,
         onClose = { startOpen = false },
         onAppLaunched = appLaunched

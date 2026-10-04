@@ -66,6 +66,8 @@
     <string name="startmenu_about_open_failed">Couldn\'t open the link</string>
     <string name="startmenu_settings_running_dots">Running dots and open bars</string>
     <string name="startmenu_settings_badges">Notification badges</string>
+    <string name="startmenu_settings_search_pill">Search pill</string>
+    <string name="startmenu_settings_status_pill">Status pill</string>
     <string name="startmenu_settings_start_button">Start button on the taskbar</string>
     <string name="startmenu_settings_tint_panels">Tint panels with the accent colour</string>
     <string name="startmenu_settings_icon_pack">Icon pack</string>

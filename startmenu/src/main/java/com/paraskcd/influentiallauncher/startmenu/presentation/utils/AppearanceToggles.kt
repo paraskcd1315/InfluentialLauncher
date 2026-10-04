@@ -12,7 +12,9 @@ object AppearanceToggles {
         AppearanceToggle("homeLabels", R.string.startmenu_settings_labels, settings.showLabels) { held, on -> held.copy(showLabels = on) },
         AppearanceToggle("clock", R.string.startmenu_settings_clock, settings.showClock) { held, on -> held.copy(showClock = on) },
         AppearanceToggle("glance", R.string.startmenu_settings_glance, settings.showGlance) { held, on -> held.copy(showGlance = on) },
-        AppearanceToggle("start", R.string.startmenu_settings_start_button, settings.showStartButton) { held, on -> held.copy(showStartButton = on) }
+        AppearanceToggle("start", R.string.startmenu_settings_start_button, settings.showStartButton) { held, on -> held.copy(showStartButton = on) },
+        AppearanceToggle("searchPill", R.string.startmenu_settings_search_pill, settings.showSearchPill) { held, on -> held.copy(showSearchPill = on) },
+        AppearanceToggle("statusPill", R.string.startmenu_settings_status_pill, settings.showStatusPill) { held, on -> held.copy(showStatusPill = on) }
     )
 
     fun startMenu(settings: LauncherSettings): List<AppearanceToggle> = listOf(
