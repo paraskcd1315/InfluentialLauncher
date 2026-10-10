@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.mandatorySystemGestures
 import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.padding
@@ -322,6 +323,12 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
         }
     )
     val barsWidth = rememberUpdatedState(if (landscape) with(density) { aboveTaskbar.toPx() } else 0f)
+    val systemEdge = rememberUpdatedState(
+        maxOf(
+            WindowInsets.mandatorySystemGestures.getBottom(density),
+            WindowInsets.navigationBarsIgnoringVisibility.getBottom(density)
+        ).toFloat()
+    )
     val peekAllowed = rememberUpdatedState(!landscape)
 
     Box(
@@ -337,6 +344,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
                 if (startOpen || controlOpen || hidden || homeOverview) return@pointerInput
                 var dragged = 0f
                 var fromBars = false
+                var fromSystemEdge = false
                 var peeking = false
                 val tracker = VelocityTracker()
                 detectVerticalDragGestures(
@@ -344,11 +352,13 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
                         dragged = 0f
                         peeking = false
                         tracker.resetTracking()
+                        fromSystemEdge = start.y >= size.height - systemEdge.value
                         fromBars = start.y >= size.height - barsHeight.value || start.x >= size.width - barsWidth.value
                     },
                     onDragEnd = {
                         val velocityUp = -tracker.calculateVelocity().y
                         when {
+                            fromSystemEdge -> Unit
                             fromBars -> openStartBySwipe.onEnd(velocityUp)
                             peeking -> if (SearchPeekRelease.opens(-dragged / swipeDistance, velocityUp, flingVelocity)) {
                                 peek.commit(velocityUp)
@@ -364,6 +374,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
                     },
                     onDragCancel = {
                         when {
+                            fromSystemEdge -> Unit
                             fromBars -> openStartBySwipe.onEnd(0f)
                             peeking -> {
                                 peek.cancel(0f)
@@ -373,6 +384,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
                         }
                     },
                     onVerticalDrag = { change, amount ->
+                        if (fromSystemEdge) return@detectVerticalDragGestures
                         change.consume()
                         tracker.addPosition(change.uptimeMillis, change.position)
                         if (fromBars) {
