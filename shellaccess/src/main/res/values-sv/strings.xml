@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shellaccess_pair_searching_title">Parkopplar skalåtkomst</string>
+    <string name="shellaccess_pair_searching_text">Öppna \"Parkoppla enhet med parkopplingskod\" i Trådlös felsökning</string>
+    <string name="shellaccess_pair_code_title">Ange parkopplingskoden</string>
+    <string name="shellaccess_pair_code_text">Skriv den sexsiffriga koden som visas i Trådlös felsökning</string>
+    <string name="shellaccess_pair_code_label">Parkopplingskod</string>
+    <string name="shellaccess_pair_action">Parkoppla</string>
+    <string name="shellaccess_pair_channel">Parkoppling av skalåtkomst</string>
+</resources>

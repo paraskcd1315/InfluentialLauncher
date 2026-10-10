@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="taskbar_start">Start</string>
+    <string name="taskbar_edit">Startbildschirm bearbeiten</string>
+    <string name="taskbar_unpin">Von Taskleiste lösen</string>
+    <string name="taskbar_pin_start">An Start anheften</string>
+    <string name="taskbar_unpin_start">Von Start lösen</string>
+    <string name="taskbar_info">App-Info</string>
+    <string name="taskbar_uninstall">Deinstallieren</string>
+    <string name="taskbar_close">App schließen</string>
+    <string name="taskbar_force_stop">Beenden erzwingen</string>
+    <string name="taskbar_clear_storage">Speicher leeren</string>
+    <string name="taskbar_data_usage">Datennutzung</string>
+    <string name="taskbar_icon">Symbol</string>
+</resources>

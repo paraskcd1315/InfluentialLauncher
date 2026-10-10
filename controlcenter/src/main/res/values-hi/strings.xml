@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controlcenter_wifi">वाई-फ़ाई</string>
+    <string name="controlcenter_bluetooth">ब्लूटूथ</string>
+    <string name="controlcenter_airplane">हवाई जहाज़ मोड</string>
+    <string name="controlcenter_mobile_data">मोबाइल डेटा</string>
+    <string name="controlcenter_flashlight">टॉर्च</string>
+    <string name="controlcenter_dnd">परेशान न करें</string>
+    <string name="controlcenter_battery_saver">बैटरी सेवर</string>
+    <string name="controlcenter_night_light">नाइट लाइट</string>
+    <string name="controlcenter_dark_mode">डार्क मोड</string>
+    <string name="controlcenter_rotation_lock">रोटेशन लॉक</string>
+    <string name="controlcenter_location">जगह की जानकारी</string>
+    <string name="controlcenter_more">%1$s की और सेटिंग</string>
+    <string name="controlcenter_brightness">चमक</string>
+    <string name="controlcenter_auto_brightness">अपने-आप चमक</string>
+    <string name="controlcenter_volume">आवाज़</string>
+    <string name="controlcenter_volume_panel">आवाज़ के और कंट्रोल</string>
+    <string name="controlcenter_settings">सेटिंग</string>
+    <string name="controlcenter_access_pair">वाई-फ़ाई, ब्लूटूथ और बहुत कुछ कंट्रोल करने के लिए सेटिंग में शेल ऐक्सेस जोड़ें</string>
+    <string name="controlcenter_option_on">चालू करें</string>
+    <string name="controlcenter_option_off">बंद करें</string>
+    <string name="controlcenter_option_settings">सेटिंग में खोलें</string>
+</resources>

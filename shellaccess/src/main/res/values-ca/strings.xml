@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shellaccess_pair_searching_title">S\'està vinculant l\'accés a la shell</string>
+    <string name="shellaccess_pair_searching_text">Obre \"Vincula el dispositiu amb un codi de vinculació\" a Depuració sense fil</string>
+    <string name="shellaccess_pair_code_title">Introdueix el codi de vinculació</string>
+    <string name="shellaccess_pair_code_text">Escriu el codi de 6 xifres que surt a Depuració sense fil</string>
+    <string name="shellaccess_pair_code_label">Codi de vinculació</string>
+    <string name="shellaccess_pair_action">Vincula</string>
+    <string name="shellaccess_pair_channel">Vinculació de l\'accés a la shell</string>
+</resources>

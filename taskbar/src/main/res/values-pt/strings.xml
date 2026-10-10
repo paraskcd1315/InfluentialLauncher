@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="taskbar_start">Iniciar</string>
+    <string name="taskbar_edit">Editar ecrã principal</string>
+    <string name="taskbar_unpin">Desafixar da barra de tarefas</string>
+    <string name="taskbar_pin_start">Afixar em Iniciar</string>
+    <string name="taskbar_unpin_start">Desafixar de Iniciar</string>
+    <string name="taskbar_info">Informações da app</string>
+    <string name="taskbar_uninstall">Desinstalar</string>
+    <string name="taskbar_close">Fechar app</string>
+    <string name="taskbar_force_stop">Forçar paragem</string>
+    <string name="taskbar_clear_storage">Limpar armazenamento</string>
+    <string name="taskbar_data_usage">Utilização de dados</string>
+    <string name="taskbar_icon">Ícone</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controlcenter_wifi">Wi-Fi</string>
+    <string name="controlcenter_bluetooth">بلوٹوتھ</string>
+    <string name="controlcenter_airplane">ہوائی جہاز موڈ</string>
+    <string name="controlcenter_mobile_data">موبائل ڈیٹا</string>
+    <string name="controlcenter_flashlight">ٹارچ</string>
+    <string name="controlcenter_dnd">ڈسٹرب نہ کریں</string>
+    <string name="controlcenter_battery_saver">بیٹری سیور</string>
+    <string name="controlcenter_night_light">نائٹ لائٹ</string>
+    <string name="controlcenter_dark_mode">ڈارک موڈ</string>
+    <string name="controlcenter_rotation_lock">گردش لاک</string>
+    <string name="controlcenter_location">مقام</string>
+    <string name="controlcenter_more">%1$s کی مزید ترتیبات</string>
+    <string name="controlcenter_brightness">چمک</string>
+    <string name="controlcenter_auto_brightness">خودکار چمک</string>
+    <string name="controlcenter_volume">آواز</string>
+    <string name="controlcenter_volume_panel">آواز کے مزید کنٹرولز</string>
+    <string name="controlcenter_settings">ترتیبات</string>
+    <string name="controlcenter_access_pair">Wi-Fi، بلوٹوتھ اور مزید کو کنٹرول کرنے کے لیے ترتیبات میں شیل رسائی جوڑیں</string>
+    <string name="controlcenter_option_on">آن کریں</string>
+    <string name="controlcenter_option_off">آف کریں</string>
+    <string name="controlcenter_option_settings">ترتیبات میں کھولیں</string>
+</resources>

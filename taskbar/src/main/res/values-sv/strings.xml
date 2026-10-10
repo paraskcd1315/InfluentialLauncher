@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="taskbar_start">Start</string>
+    <string name="taskbar_edit">Redigera hemskärmen</string>
+    <string name="taskbar_unpin">Lossa från aktivitetsfältet</string>
+    <string name="taskbar_pin_start">Fäst på Start</string>
+    <string name="taskbar_unpin_start">Lossa från Start</string>
+    <string name="taskbar_info">Appinfo</string>
+    <string name="taskbar_uninstall">Avinstallera</string>
+    <string name="taskbar_close">Stäng appen</string>
+    <string name="taskbar_force_stop">Tvångsavsluta</string>
+    <string name="taskbar_clear_storage">Rensa lagringsutrymme</string>
+    <string name="taskbar_data_usage">Dataanvändning</string>
+    <string name="taskbar_icon">Ikon</string>
+</resources>

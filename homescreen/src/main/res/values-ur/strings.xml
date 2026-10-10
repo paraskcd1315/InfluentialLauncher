@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_remove_app">%1$s کو ہوم سے ہٹائیں</string>
+    <string name="home_remove_title">%1$s کو ہوم سے ہٹائیں؟</string>
+    <string name="home_remove_confirm">ہوم سے ہٹائیں</string>
+    <string name="home_cancel">منسوخ کریں</string>
+    <string name="home_add_page">صفحہ شامل کریں</string>
+    <string name="home_open_page">صفحہ %1$d کھولیں</string>
+    <string name="home_is_home">ہوم صفحہ</string>
+    <string name="home_make_home">اسے ہوم صفحہ بنائیں</string>
+    <string name="home_delete_page">صفحہ حذف کریں</string>
+    <string name="home_delete_title">صفحہ %1$d حذف کریں؟</string>
+    <string name="home_delete_confirm">صفحہ اور اس کی ایپس حذف کریں</string>
+    <string name="home_edit">ہوم اسکرین میں ترمیم کریں</string>
+    <string name="home_pin_taskbar">ٹاسک بار پر پن کریں</string>
+    <string name="home_unpin_taskbar">ٹاسک بار سے ان پن کریں</string>
+    <string name="home_info">ایپ کی معلومات</string>
+    <string name="home_uninstall">ان انسٹال کریں</string>
+    <string name="home_done">ہو گیا</string>
+    <string name="home_close">ایپ بند کریں</string>
+    <string name="home_force_stop">زبردستی روکیں</string>
+    <string name="home_clear_storage">اسٹوریج صاف کریں</string>
+    <string name="home_clear_storage_title">%1$s کا اسٹوریج صاف کریں؟</string>
+    <string name="home_clear_storage_confirm">اسٹوریج صاف کریں</string>
+    <string name="home_clear_storage_cancel">منسوخ کریں</string>
+    <string name="home_data_usage">ڈیٹا کا استعمال</string>
+    <string name="home_icon">آئیکن</string>
+    <string name="home_icon_loading">آئیکن پیک تلاش کیے جا رہے ہیں…</string>
+    <string name="home_icon_no_packs">کوئی آئیکن پیک انسٹال نہیں ہے۔</string>
+    <string name="home_icon_search">آئیکنز تلاش کریں</string>
+    <string name="home_icon_clear">تلاش صاف کریں</string>
+    <string name="home_icon_default">ڈیفالٹ آئیکن استعمال کریں</string>
+    <string name="home_data_week">پچھلے 7 دن</string>
+    <string name="home_data_mobile">موبائل</string>
+    <string name="home_data_wifi">Wi-Fi</string>
+    <string name="home_data_grant">استعمال تک رسائی دیں</string>
+    <string name="home_data_grant_text">استعمال تک رسائی دیں تاکہ لانچر اس ایپ کا ڈیٹا کا استعمال پڑھ سکے۔</string>
+    <string name="homescreen_bytes_gb">%1$.2f GB</string>
+    <string name="homescreen_bytes_mb">%1$.1f MB</string>
+    <string name="homescreen_bytes_kb">%1$.0f KB</string>
+    <string name="homescreen_bytes_b">%1$d B</string>
+    <plurals name="home_notification_badge">
+        <item quantity="one">%1$d اطلاع</item>
+        <item quantity="other">%1$d اطلاعات</item>
+    </plurals>
+</resources>

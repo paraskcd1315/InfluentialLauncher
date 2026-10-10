@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shellaccess_pair_searching_title">A sincronizar o acesso à shell</string>
+    <string name="shellaccess_pair_searching_text">Abra \"Sincronizar dispositivo com código de sincronização\" em Depuração sem fios</string>
+    <string name="shellaccess_pair_code_title">Introduza o código de sincronização</string>
+    <string name="shellaccess_pair_code_text">Escreva o código de 6 dígitos mostrado em Depuração sem fios</string>
+    <string name="shellaccess_pair_code_label">Código de sincronização</string>
+    <string name="shellaccess_pair_action">Sincronizar</string>
+    <string name="shellaccess_pair_channel">Sincronização do acesso à shell</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shellaccess_pair_searching_title">शेल ऐक्सेस जोड़ा जा रहा है</string>
+    <string name="shellaccess_pair_searching_text">वायरलेस डीबगिंग में \"पेयरिंग कोड से डिवाइस जोड़ें\" खोलें</string>
+    <string name="shellaccess_pair_code_title">पेयरिंग कोड डालें</string>
+    <string name="shellaccess_pair_code_text">वायरलेस डीबगिंग में दिख रहा 6 अंकों का कोड लिखें</string>
+    <string name="shellaccess_pair_code_label">पेयरिंग कोड</string>
+    <string name="shellaccess_pair_action">जोड़ें</string>
+    <string name="shellaccess_pair_channel">शेल ऐक्सेस जोड़ना</string>
+</resources>

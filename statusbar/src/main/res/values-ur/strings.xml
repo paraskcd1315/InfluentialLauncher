@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="statusbar_battery">بیٹری %1$d%%</string>
+    <string name="statusbar_battery_charging">بیٹری %1$d%%، چارج ہو رہی ہے</string>
+    <string name="statusbar_wifi_connected">Wi-Fi منسلک ہے</string>
+    <string name="statusbar_wifi_off">Wi-Fi منسلک نہیں ہے</string>
+    <string name="statusbar_cellular">موبائل سگنل</string>
+    <string name="statusbar_cellular_two_sims">موبائل سگنل، دو سم کارڈز</string>
+    <string name="statusbar_mobile_data">موبائل ڈیٹا، %1$s</string>
+    <string name="statusbar_vpn">VPN منسلک ہے</string>
+    <string name="statusbar_open_controls">فوری ترتیبات کھولیں</string>
+    <string name="statusbar_search">تلاش کریں</string>
+</resources>

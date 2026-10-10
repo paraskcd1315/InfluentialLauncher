@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="taskbar_start">Start</string>
+    <string name="taskbar_edit">Modifica la schermata Home</string>
+    <string name="taskbar_unpin">Rimuovi dalla barra delle applicazioni</string>
+    <string name="taskbar_pin_start">Aggiungi a Start</string>
+    <string name="taskbar_unpin_start">Rimuovi da Start</string>
+    <string name="taskbar_info">Informazioni app</string>
+    <string name="taskbar_uninstall">Disinstalla</string>
+    <string name="taskbar_close">Chiudi app</string>
+    <string name="taskbar_force_stop">Termina</string>
+    <string name="taskbar_clear_storage">Cancella spazio di archiviazione</string>
+    <string name="taskbar_data_usage">Utilizzo dati</string>
+    <string name="taskbar_icon">Icona</string>
+</resources>

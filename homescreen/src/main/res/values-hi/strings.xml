@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_remove_app">%1$s को होम से हटाएं</string>
+    <string name="home_remove_title">%1$s को होम से हटाएं?</string>
+    <string name="home_remove_confirm">होम से हटाएं</string>
+    <string name="home_cancel">रद्द करें</string>
+    <string name="home_add_page">पेज जोड़ें</string>
+    <string name="home_open_page">पेज %1$d खोलें</string>
+    <string name="home_is_home">होम पेज</string>
+    <string name="home_make_home">इसे होम पेज बनाएं</string>
+    <string name="home_delete_page">पेज मिटाएं</string>
+    <string name="home_delete_title">पेज %1$d मिटाएं?</string>
+    <string name="home_delete_confirm">पेज और उसके ऐप मिटाएं</string>
+    <string name="home_edit">होम स्क्रीन में बदलाव करें</string>
+    <string name="home_pin_taskbar">टास्कबार पर पिन करें</string>
+    <string name="home_unpin_taskbar">टास्कबार से अनपिन करें</string>
+    <string name="home_info">ऐप की जानकारी</string>
+    <string name="home_uninstall">अनइंस्टॉल करें</string>
+    <string name="home_done">हो गया</string>
+    <string name="home_close">ऐप बंद करें</string>
+    <string name="home_force_stop">ज़बरदस्ती रोकें</string>
+    <string name="home_clear_storage">स्टोरेज साफ़ करें</string>
+    <string name="home_clear_storage_title">%1$s का स्टोरेज साफ़ करें?</string>
+    <string name="home_clear_storage_confirm">स्टोरेज साफ़ करें</string>
+    <string name="home_clear_storage_cancel">रद्द करें</string>
+    <string name="home_data_usage">डेटा खर्च</string>
+    <string name="home_icon">आइकॉन</string>
+    <string name="home_icon_loading">आइकॉन पैक खोजे जा रहे हैं…</string>
+    <string name="home_icon_no_packs">कोई आइकॉन पैक इंस्टॉल नहीं है।</string>
+    <string name="home_icon_search">आइकॉन खोजें</string>
+    <string name="home_icon_clear">खोज साफ़ करें</string>
+    <string name="home_icon_default">डिफ़ॉल्ट आइकॉन इस्तेमाल करें</string>
+    <string name="home_data_week">पिछले 7 दिन</string>
+    <string name="home_data_mobile">मोबाइल</string>
+    <string name="home_data_wifi">वाई-फ़ाई</string>
+    <string name="home_data_grant">इस्तेमाल का ऐक्सेस दें</string>
+    <string name="home_data_grant_text">इस्तेमाल का ऐक्सेस दें, ताकि लॉन्चर इस ऐप का डेटा खर्च पढ़ सके।</string>
+    <string name="homescreen_bytes_gb">%1$.2f जीबी</string>
+    <string name="homescreen_bytes_mb">%1$.1f एमबी</string>
+    <string name="homescreen_bytes_kb">%1$.0f केबी</string>
+    <string name="homescreen_bytes_b">%1$d बाइट</string>
+    <plurals name="home_notification_badge">
+        <item quantity="one">%1$d सूचना</item>
+        <item quantity="other">%1$d सूचनाएं</item>
+    </plurals>
+</resources>

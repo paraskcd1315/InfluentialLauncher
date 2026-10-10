@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shellaccess_pair_searching_title">Association de l\'accès au shell</string>
+    <string name="shellaccess_pair_searching_text">Ouvrez « Associer l\'appareil avec un code d\'association » dans Débogage sans fil</string>
+    <string name="shellaccess_pair_code_title">Saisissez le code d\'association</string>
+    <string name="shellaccess_pair_code_text">Tapez le code à 6 chiffres affiché dans Débogage sans fil</string>
+    <string name="shellaccess_pair_code_label">Code d\'association</string>
+    <string name="shellaccess_pair_action">Associer</string>
+    <string name="shellaccess_pair_channel">Association de l\'accès au shell</string>
+</resources>

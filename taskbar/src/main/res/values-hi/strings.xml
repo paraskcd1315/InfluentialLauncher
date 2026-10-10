@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="taskbar_start">स्टार्ट</string>
+    <string name="taskbar_edit">होम स्क्रीन में बदलाव करें</string>
+    <string name="taskbar_unpin">टास्कबार से अनपिन करें</string>
+    <string name="taskbar_pin_start">स्टार्ट पर पिन करें</string>
+    <string name="taskbar_unpin_start">स्टार्ट से अनपिन करें</string>
+    <string name="taskbar_info">ऐप की जानकारी</string>
+    <string name="taskbar_uninstall">अनइंस्टॉल करें</string>
+    <string name="taskbar_close">ऐप बंद करें</string>
+    <string name="taskbar_force_stop">ज़बरदस्ती रोकें</string>
+    <string name="taskbar_clear_storage">स्टोरेज साफ़ करें</string>
+    <string name="taskbar_data_usage">डेटा खर्च</string>
+    <string name="taskbar_icon">आइकॉन</string>
+</resources>

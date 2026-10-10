@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controlcenter_wifi">Wi-Fi</string>
+    <string name="controlcenter_bluetooth">Bluetooth</string>
+    <string name="controlcenter_airplane">Режим полёта</string>
+    <string name="controlcenter_mobile_data">Мобильный интернет</string>
+    <string name="controlcenter_flashlight">Фонарик</string>
+    <string name="controlcenter_dnd">Не беспокоить</string>
+    <string name="controlcenter_battery_saver">Энергосбережение</string>
+    <string name="controlcenter_night_light">Ночной режим</string>
+    <string name="controlcenter_dark_mode">Тёмная тема</string>
+    <string name="controlcenter_rotation_lock">Блокировка поворота</string>
+    <string name="controlcenter_location">Геолокация</string>
+    <string name="controlcenter_more">Другие настройки: %1$s</string>
+    <string name="controlcenter_brightness">Яркость</string>
+    <string name="controlcenter_auto_brightness">Автояркость</string>
+    <string name="controlcenter_volume">Громкость</string>
+    <string name="controlcenter_volume_panel">Другие регуляторы громкости</string>
+    <string name="controlcenter_settings">Настройки</string>
+    <string name="controlcenter_access_pair">Подключите доступ к оболочке в настройках, чтобы управлять Wi-Fi, Bluetooth и другим</string>
+    <string name="controlcenter_option_on">Включить</string>
+    <string name="controlcenter_option_off">Выключить</string>
+    <string name="controlcenter_option_settings">Открыть в настройках</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="taskbar_start">Start</string>
+    <string name="taskbar_edit">Startscherm bewerken</string>
+    <string name="taskbar_unpin">Losmaken van taakbalk</string>
+    <string name="taskbar_pin_start">Vastmaken aan Start</string>
+    <string name="taskbar_unpin_start">Losmaken van Start</string>
+    <string name="taskbar_info">App-info</string>
+    <string name="taskbar_uninstall">Verwijderen</string>
+    <string name="taskbar_close">App sluiten</string>
+    <string name="taskbar_force_stop">Gedwongen stoppen</string>
+    <string name="taskbar_clear_storage">Opslag wissen</string>
+    <string name="taskbar_data_usage">Datagebruik</string>
+    <string name="taskbar_icon">Pictogram</string>
+</resources>

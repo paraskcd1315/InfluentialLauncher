@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controlcenter_wifi">Wifi</string>
+    <string name="controlcenter_bluetooth">Bluetooth</string>
+    <string name="controlcenter_airplane">Vliegtuigmodus</string>
+    <string name="controlcenter_mobile_data">Mobiele data</string>
+    <string name="controlcenter_flashlight">Zaklamp</string>
+    <string name="controlcenter_dnd">Niet storen</string>
+    <string name="controlcenter_battery_saver">Batterijbesparing</string>
+    <string name="controlcenter_night_light">Nachtverlichting</string>
+    <string name="controlcenter_dark_mode">Donker thema</string>
+    <string name="controlcenter_rotation_lock">Draaivergrendeling</string>
+    <string name="controlcenter_location">Locatie</string>
+    <string name="controlcenter_more">Meer instellingen voor %1$s</string>
+    <string name="controlcenter_brightness">Helderheid</string>
+    <string name="controlcenter_auto_brightness">Automatische helderheid</string>
+    <string name="controlcenter_volume">Volume</string>
+    <string name="controlcenter_volume_panel">Meer volumeknoppen</string>
+    <string name="controlcenter_settings">Instellingen</string>
+    <string name="controlcenter_access_pair">Koppel shell-toegang in Instellingen om wifi, bluetooth en meer te bedienen</string>
+    <string name="controlcenter_option_on">Aanzetten</string>
+    <string name="controlcenter_option_off">Uitzetten</string>
+    <string name="controlcenter_option_settings">Openen in Instellingen</string>
+</resources>

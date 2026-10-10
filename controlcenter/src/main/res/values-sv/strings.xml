@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controlcenter_wifi">Wifi</string>
+    <string name="controlcenter_bluetooth">Bluetooth</string>
+    <string name="controlcenter_airplane">Flygplansläge</string>
+    <string name="controlcenter_mobile_data">Mobildata</string>
+    <string name="controlcenter_flashlight">Ficklampa</string>
+    <string name="controlcenter_dnd">Stör ej</string>
+    <string name="controlcenter_battery_saver">Batterisparläge</string>
+    <string name="controlcenter_night_light">Nattljus</string>
+    <string name="controlcenter_dark_mode">Mörkt tema</string>
+    <string name="controlcenter_rotation_lock">Rotationslås</string>
+    <string name="controlcenter_location">Plats</string>
+    <string name="controlcenter_more">Fler inställningar för %1$s</string>
+    <string name="controlcenter_brightness">Ljusstyrka</string>
+    <string name="controlcenter_auto_brightness">Automatisk ljusstyrka</string>
+    <string name="controlcenter_volume">Volym</string>
+    <string name="controlcenter_volume_panel">Fler volymreglage</string>
+    <string name="controlcenter_settings">Inställningar</string>
+    <string name="controlcenter_access_pair">Parkoppla skalåtkomst i Inställningar för att styra wifi, Bluetooth och mer</string>
+    <string name="controlcenter_option_on">Slå på</string>
+    <string name="controlcenter_option_off">Stäng av</string>
+    <string name="controlcenter_option_settings">Öppna i Inställningar</string>
+</resources>
