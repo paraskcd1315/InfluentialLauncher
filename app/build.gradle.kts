@@ -40,6 +40,11 @@ android {
         resValues = true
     }
 
+    androidResources {
+        generateLocaleConfig = true
+        localeFilters += listOf("en", "es", "de", "fr", "nl", "ca", "it", "pt", "sv", "ru", "hi", "ur")
+    }
+
     packaging {
         jniLibs {
             useLegacyPackaging = true

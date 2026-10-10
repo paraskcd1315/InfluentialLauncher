@@ -32,7 +32,7 @@ class ShellPairingService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        val channel = NotificationChannel(Channel, ChannelName, NotificationManager.IMPORTANCE_HIGH)
+        val channel = NotificationChannel(Channel, getString(R.string.shellaccess_pair_channel), NotificationManager.IMPORTANCE_HIGH)
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
@@ -104,7 +104,6 @@ class ShellPairingService : Service() {
 
     companion object {
         const val Channel = "shellaccess_pair"
-        const val ChannelName = "Shell access pairing"
         const val NotifId = 48110
         const val ActionSubmit = "com.paraskcd.influentiallauncher.shellaccess.PAIR_SUBMIT"
         const val KeyCode = "code"

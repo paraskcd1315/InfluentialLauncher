@@ -21,21 +21,21 @@
     <string name="glance_rain">Rain</string>
     <string name="glance_snow">Snow</string>
     <string name="glance_thunder">Thunderstorm</string>
-    <string name="glance_temperature">%1$d°</string>
+    <string name="glance_temperature" translatable="false">%1$d°</string>
     <string name="weather_open">Open weather</string>
     <string name="weather_title">Weather</string>
     <string name="weather_unavailable">The forecast is not available right now</string>
-    <string name="weather_source_meteocat">Meteocat</string>
-    <string name="weather_source_meteocat_credit">Servei Meteorològic de Catalunya (Meteocat)</string>
-    <string name="weather_source_aemet">AEMET</string>
-    <string name="weather_source_open_meteo">Open-Meteo</string>
+    <string name="weather_source_meteocat" translatable="false">Meteocat</string>
+    <string name="weather_source_meteocat_credit" translatable="false">Servei Meteorològic de Catalunya (Meteocat)</string>
+    <string name="weather_source_aemet" translatable="false">AEMET</string>
+    <string name="weather_source_open_meteo" translatable="false">Open-Meteo</string>
     <string name="weather_attribution">Forecast: %1$s · Warnings: Meteoalarm · Air quality: Open-Meteo</string>
     <string name="weather_high_low">H %1$d° · L %2$d°</string>
     <string name="weather_feels_like">Feels like %1$d°</string>
     <string name="weather_humidity">Humidity</string>
     <string name="weather_wind">Wind</string>
     <string name="weather_rain_chance">Rain</string>
-    <string name="weather_percent">%1$d%%</string>
+    <string name="weather_percent" translatable="false">%1$d%%</string>
     <string name="weather_speed">%1$d km/h</string>
     <string name="weather_mm">%1$.1f mm</string>
     <string name="weather_now">Now</string>
@@ -54,11 +54,11 @@
     <string name="weather_rainfall">Rainfall</string>
     <string name="weather_snow_level">Snow level</string>
     <string name="weather_metres">%1$d m</string>
-    <string name="weather_temperature_range">%1$d° / %2$d°</string>
-    <string name="weather_percent_range">%1$d–%2$d%%</string>
+    <string name="weather_temperature_range" translatable="false">%1$d° / %2$d°</string>
+    <string name="weather_percent_range" translatable="false">%1$d–%2$d%%</string>
     <string name="weather_speed_from">%1$d km/h %2$s</string>
-    <string name="weather_uv_value">%1$d · %2$s</string>
-    <string name="weather_part_hours">%1$02d–%2$02d</string>
+    <string name="weather_uv_value" translatable="false">%1$d · %2$s</string>
+    <string name="weather_part_hours" translatable="false">%1$02d–%2$02d</string>
     <string name="weather_compass_n">N</string>
     <string name="weather_compass_ne">NE</string>
     <string name="weather_compass_e">E</string>
@@ -80,8 +80,8 @@
     <string name="weather_air_poor">Poor</string>
     <string name="weather_air_very_poor">Very poor</string>
     <string name="weather_air_extremely_poor">Extremely poor</string>
-    <string name="weather_pm25">PM2.5 %1$d</string>
-    <string name="weather_pm10">PM10 %1$d</string>
+    <string name="weather_pm25" translatable="false">PM2.5 %1$d</string>
+    <string name="weather_pm10" translatable="false">PM10 %1$d</string>
     <string name="weather_sunrise">Sunrise</string>
     <string name="weather_sunset">Sunset</string>
     <string name="weather_rain_today">Rain today</string>

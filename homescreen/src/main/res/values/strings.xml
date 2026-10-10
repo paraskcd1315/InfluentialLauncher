@@ -35,6 +35,10 @@
     <string name="home_data_wifi">Wi-Fi</string>
     <string name="home_data_grant">Allow usage access</string>
     <string name="home_data_grant_text">Allow usage access so the launcher can read this app\'s data use.</string>
+    <string name="homescreen_bytes_gb">%1$.2f GB</string>
+    <string name="homescreen_bytes_mb">%1$.1f MB</string>
+    <string name="homescreen_bytes_kb">%1$.0f KB</string>
+    <string name="homescreen_bytes_b">%1$d B</string>
     <plurals name="home_notification_badge">
         <item quantity="one">%1$d notification</item>
         <item quantity="other">%1$d notifications</item>
