@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -75,7 +75,7 @@ fun <T : Any> InfSheetWindow(
     val current = item ?: retained ?: return
     val screenHeight = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
     val statusTop = with(density) { WindowInsets.statusBarsIgnoringVisibility.getTop(density).toDp() }
-    val navigationBottom = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
+    val navigationBottom = with(density) { WindowInsets.navigationBarsIgnoringVisibility.getBottom(density).toDp() }
 
     InfWindow(
         cornerRadius = 0.dp,

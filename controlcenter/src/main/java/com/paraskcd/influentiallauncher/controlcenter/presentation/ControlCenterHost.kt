@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -61,7 +61,7 @@ fun ControlCenterHost(
     val density = LocalDensity.current
     val screenHeight = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
     val farEdge = with(density) {
-        if (fromTop) WindowInsets.navigationBars.getBottom(density).toDp() else WindowInsets.statusBarsIgnoringVisibility.getTop(density).toDp()
+        if (fromTop) WindowInsets.navigationBarsIgnoringVisibility.getBottom(density).toDp() else WindowInsets.statusBarsIgnoringVisibility.getTop(density).toDp()
     }
     val maxHeight = screenHeight - offsetY - farEdge - ControlCenterMetrics.screenMargin
     InfWindow(

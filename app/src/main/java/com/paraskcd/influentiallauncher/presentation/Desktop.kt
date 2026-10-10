@@ -23,7 +23,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxSize
@@ -260,6 +260,9 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
     }
     val systemBarShown = startShown || homeOverview || fade.value <= DesktopMetrics.searchStatusBarAlpha || homeStatusMode != null
     LaunchedEffect(systemBarShown) { DialogWindowSetup.setStatusBar(activity.window, visible = systemBarShown) }
+    LaunchedEffect(desktopSettings.showNavigationBar) {
+        DialogWindowSetup.setNavigationBar(activity.window, visible = desktopSettings.showNavigationBar)
+    }
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
     LaunchedEffect(homeStatusMode, startShown, homeOverview, resumed) {
@@ -270,7 +273,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
     val layoutDirection = LocalLayoutDirection.current
     val cutoutStart = with(density) { WindowInsets.displayCutout.getLeft(density, layoutDirection).toDp() }
     val statusTop = with(density) { WindowInsets.statusBarsIgnoringVisibility.getTop(density).toDp() }
-    val navigationBottom = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
+    val navigationBottom = with(density) { WindowInsets.navigationBarsIgnoringVisibility.getBottom(density).toDp() }
     val taskbarEdge = if (landscape) maxOf(DesktopMetrics.landscapeInset, cutoutStart + DesktopMetrics.windowGap)
         else screenWidth * (1f - TaskbarLayout.widthFraction) / 2f
     val landscapeGridMargin = maxOf(statusTop, navigationBottom) + DesktopMetrics.windowGap

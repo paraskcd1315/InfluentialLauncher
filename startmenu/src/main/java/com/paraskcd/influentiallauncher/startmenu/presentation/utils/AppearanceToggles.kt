@@ -17,7 +17,10 @@ object AppearanceToggles {
         AppearanceToggle("statusPill", R.string.startmenu_settings_status_pill, settings.showStatusPill) { held, on -> held.copy(showStatusPill = on) },
         AppearanceToggle("systemStatusBar", R.string.startmenu_settings_system_status_bar, settings.showSystemStatusBar) { held, on ->
             held.copy(showSystemStatusBar = on)
-        }.takeIf { !settings.showClock || !settings.showStatusPill }
+        }.takeIf { !settings.showClock || !settings.showStatusPill },
+        AppearanceToggle("navigationBar", R.string.startmenu_settings_navigation_bar, settings.showNavigationBar) { held, on ->
+            held.copy(showNavigationBar = on)
+        }
     )
 
     fun startMenu(settings: LauncherSettings): List<AppearanceToggle> = listOf(
