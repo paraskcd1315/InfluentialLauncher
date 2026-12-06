@@ -20,9 +20,10 @@ class StatusBarViewModel @Inject constructor(private val deviceStatus: DeviceSta
         deviceStatus.battery,
         deviceStatus.wifi,
         deviceStatus.cellular,
-        deviceStatus.vpn
-    ) { battery, wifi, cellular, vpn ->
-        StatusState(battery, wifi, cellular, vpn)
+        deviceStatus.vpn,
+        deviceStatus.ethernet
+    ) { battery, wifi, cellular, vpn, ethernet ->
+        StatusState(battery, wifi, cellular, vpn, ethernet)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(StopTimeoutMs), null)
 
     fun refresh() = deviceStatus.refresh()

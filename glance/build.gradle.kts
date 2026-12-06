@@ -9,6 +9,10 @@ plugins {
 
 android {
     namespace = "com.paraskcd.influentiallauncher.glance"
+
+    defaultConfig {
+        minSdk = libs.versions.tvMinSdk.get().toInt()
+    }
 }
 
 dependencies {

@@ -10,6 +10,7 @@ import android.content.pm.LauncherActivityInfo
 import android.content.pm.LauncherApps
 import android.graphics.Bitmap
 import android.graphics.Rect
+import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Handler
 import android.os.Process
@@ -95,7 +96,7 @@ class LauncherAppsInstalledApps @Inject constructor(
         iconCache.get(cacheKey)?.let { return it }
         return withContext(Dispatchers.IO) {
             runCatching {
-                val info = findActivity(id) ?: return@runCatching null
+                val info = findIconSource(id) ?: return@runCatching null
                 style.choices[id]?.let { chosenIcon(it, sizePx) }
                     ?: style.iconPack?.let { pack -> runCatching { packIcon(pack, info, sizePx) }.getOrNull() }
                     ?: systemIcon(info, sizePx, tint, background)
@@ -110,8 +111,8 @@ class LauncherAppsInstalledApps @Inject constructor(
         layerCache.get(cacheKey)?.let { return it }
         return withContext(Dispatchers.IO) {
             runCatching {
-                val info = findActivity(id) ?: return@runCatching null
-                val drawable = info.getIcon(context.resources.displayMetrics.densityDpi)
+                val info = findIconSource(id) ?: return@runCatching null
+                val drawable = info.drawable(context.resources.displayMetrics.densityDpi)
                 val (plate, glyph) = ThemedIconRenderer.renderLayers(drawable, tint, background, sizePx)
                 IconLayers(plate, glyph)
             }.onFailure { Log.w(LogTag, "icon layers failed for ${id.key}", it) }.getOrNull()?.also { layerCache.put(cacheKey, it) }
@@ -121,14 +122,14 @@ class LauncherAppsInstalledApps @Inject constructor(
     private fun chosenIcon(choice: AppIconChoice, sizePx: Int): Bitmap? =
         runCatching { iconPacks.named(choice.iconPack, choice.drawable)?.toBitmap(sizePx, sizePx) }.getOrNull()
 
-    private fun packIcon(pack: String, info: LauncherActivityInfo, sizePx: Int): Bitmap? {
-        iconPacks.icon(pack, info.componentName)?.let { return it.toBitmap(sizePx, sizePx) }
+    private fun packIcon(pack: String, info: IconSource, sizePx: Int): Bitmap? {
+        iconPacks.icon(pack, info.component)?.let { return it.toBitmap(sizePx, sizePx) }
         val decoration = iconPacks.decoration(pack) ?: return null
-        return IconPackRenderer.render(info.getIcon(0), decoration, info.componentName.packageName.hashCode(), sizePx)
+        return IconPackRenderer.render(info.drawable(0), decoration, info.component.packageName.hashCode(), sizePx)
     }
 
-    private fun systemIcon(info: LauncherActivityInfo, sizePx: Int, tint: Int?, background: Int?): Bitmap {
-        val drawable = info.getIcon(context.resources.displayMetrics.densityDpi)
+    private fun systemIcon(info: IconSource, sizePx: Int, tint: Int?, background: Int?): Bitmap {
+        val drawable = info.drawable(context.resources.displayMetrics.densityDpi)
         return if (tint != null) ThemedIconRenderer.render(drawable, tint, background, sizePx) else drawable.toBitmap(sizePx, sizePx)
     }
 
@@ -138,6 +139,18 @@ class LauncherAppsInstalledApps @Inject constructor(
             .map { LauncherApp(AppId(it.componentName.packageName, it.componentName.className), it.label.toString()) }
             .sortedBy { it.label.lowercase() }
     }.onFailure { Log.w(LogTag, "reading apps failed", it) }.getOrDefault(emptyList())
+
+    private fun findIconSource(id: AppId): IconSource? =
+        findActivity(id)?.let { info -> IconSource(info.componentName) { density -> info.getIcon(density) } }
+            ?: runCatching {
+                val component = ComponentName(id.packageName, id.activityName)
+                val activity = context.packageManager.getActivityInfo(component, 0)
+                IconSource(component) { activity.loadIcon(context.packageManager) }
+            }.getOrNull()
+
+    private class IconSource(val component: ComponentName, private val load: (Int) -> Drawable) {
+        fun drawable(density: Int): Drawable = load(density)
+    }
 
     private fun findActivity(id: AppId): LauncherActivityInfo? =
         launcherApps.getActivityList(id.packageName, user).firstOrNull { it.componentName.className == id.activityName }

@@ -7,14 +7,13 @@ import android.content.Context
 import android.content.Intent
 import android.media.tv.TvContract
 import com.paraskcd.influentiallauncher.tvhome.domain.ports.TvInputSwitcher
-import com.paraskcd.couchremote.remote.domain.TvInputs
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
-class TclInputSwitcher @Inject constructor(@param:ApplicationContext private val context: Context) : TvInputSwitcher {
+class TvContractInputSwitcher @Inject constructor(@param:ApplicationContext private val context: Context) : TvInputSwitcher {
     override fun switchTo(inputId: String) {
-        val intent = Intent(Intent.ACTION_VIEW, TvContract.buildChannelUriForPassthroughInput(inputId))
-            .setClassName(TvInputs.TV_PACKAGE, TvInputs.TV_ACTIVITY)
+        val intent = Intent(Intent.ACTION_VIEW)
+            .setDataAndType(TvContract.buildChannelUriForPassthroughInput(inputId), TvContract.Channels.CONTENT_ITEM_TYPE)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         runCatching { context.startActivity(intent) }
     }

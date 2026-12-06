@@ -95,6 +95,8 @@ class AndroidDeviceStatusSource @Inject constructor(
         awaitClose { connectivity.unregisterNetworkCallback(callback) }
     }.distinctUntilChanged()
 
+    override val ethernet: Flow<Boolean> = connected(EthernetRequest)
+
     override val cellular: Flow<CellularStatus> = simSetup.flatMapLatest { setup ->
         if (setup.subscriptions.isEmpty()) {
             flowOf(NoCellular)
@@ -227,7 +229,8 @@ class AndroidDeviceStatusSource @Inject constructor(
         val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, PercentScale).coerceAtLeast(1)
         val status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, BatteryManager.BATTERY_STATUS_UNKNOWN)
         val charging = status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL
-        return BatteryStatus(percent = level * PercentScale / scale, charging = charging)
+        val present = intent.getBooleanExtra(BatteryManager.EXTRA_PRESENT, true)
+        return BatteryStatus(percent = level * PercentScale / scale, charging = charging, present = present)
     }
 
     private companion object {
@@ -243,6 +246,9 @@ class AndroidDeviceStatusSource @Inject constructor(
         )
         val WifiRequest: NetworkRequest = NetworkRequest.Builder()
             .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+            .build()
+        val EthernetRequest: NetworkRequest = NetworkRequest.Builder()
+            .addTransportType(NetworkCapabilities.TRANSPORT_ETHERNET)
             .build()
         val MobileDataRequest: NetworkRequest = NetworkRequest.Builder()
             .addTransportType(NetworkCapabilities.TRANSPORT_CELLULAR)

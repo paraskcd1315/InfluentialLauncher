@@ -8,6 +8,10 @@ plugins {
 
 android {
     namespace = "com.paraskcd.influentiallauncher.notifications"
+
+    defaultConfig {
+        minSdk = libs.versions.tvMinSdk.get().toInt()
+    }
 }
 
 dependencies {

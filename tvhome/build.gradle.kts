@@ -18,6 +18,9 @@ android {
 dependencies {
     implementation(project(":designsystem"))
     implementation(project(":apps"))
+    implementation(project(":statusbar"))
+    implementation(project(":glance"))
+    implementation(project(":weather"))
     implementation(project(":tvwallpaper"))
     implementation(project(":clock"))
     implementation("com.paraskcd.couchremote:link")
@@ -29,6 +32,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.tv.material)
     implementation(libs.okhttp)
+    implementation(libs.hiddenapibypass)
     implementation(libs.coil.compose)
     implementation(libs.coil.svg)
     implementation(libs.coil.network.okhttp)

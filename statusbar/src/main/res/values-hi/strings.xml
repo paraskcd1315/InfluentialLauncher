@@ -4,6 +4,7 @@
     <string name="statusbar_battery_charging">बैटरी %1$d%%, चार्ज हो रही है</string>
     <string name="statusbar_wifi_connected">वाई-फ़ाई कनेक्ट है</string>
     <string name="statusbar_wifi_off">वाई-फ़ाई कनेक्ट नहीं है</string>
+    <string name="statusbar_ethernet">ईथरनेट कनेक्टेड</string>
     <string name="statusbar_cellular">मोबाइल सिग्नल</string>
     <string name="statusbar_cellular_two_sims">मोबाइल सिग्नल, दो सिम कार्ड</string>
     <string name="statusbar_mobile_data">मोबाइल डेटा, %1$s</string>

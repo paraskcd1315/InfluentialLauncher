@@ -8,7 +8,9 @@ plugins {
 
 android {
     namespace = "com.paraskcd.influentiallauncher.weather"
+
     defaultConfig {
+        minSdk = libs.versions.tvMinSdk.get().toInt()
         buildConfigField("String", "AEMET_API_KEY", "\"${personalSecret("AEMET_API_KEY")}\"")
         buildConfigField("String", "METEOCAT_API_KEY", "\"${personalSecret("METEOCAT_API_KEY")}\"")
     }

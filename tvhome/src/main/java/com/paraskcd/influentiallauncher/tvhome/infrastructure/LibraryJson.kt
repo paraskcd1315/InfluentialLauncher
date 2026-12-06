@@ -23,10 +23,16 @@ object LibraryJson {
     private const val FACES = "faces"
     private const val ACCENT = "accent"
     private const val ACCENT_DEEP = "accentDeep"
+    private const val WALLPAPER = "wallpaper"
 
     fun parse(text: String): PcLibrarySnapshot {
         val json = JSONObject(text)
-        return PcLibrarySnapshot(json.text(ACCENT), json.text(ACCENT_DEEP), json.getJSONArray(ROWS).objects().mapNotNull(::row))
+        return PcLibrarySnapshot(
+            json.text(ACCENT),
+            json.text(ACCENT_DEEP),
+            json.getJSONArray(ROWS).objects().mapNotNull(::row),
+            if (json.has(WALLPAPER)) json.text(WALLPAPER) else null,
+        )
     }
 
     private fun row(json: JSONObject): PcRow? {

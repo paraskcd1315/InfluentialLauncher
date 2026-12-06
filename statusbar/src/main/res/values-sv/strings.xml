@@ -4,6 +4,7 @@
     <string name="statusbar_battery_charging">Batteri %1$d %%, laddas</string>
     <string name="statusbar_wifi_connected">Wifi anslutet</string>
     <string name="statusbar_wifi_off">Wifi inte anslutet</string>
+    <string name="statusbar_ethernet">Ethernet ansluten</string>
     <string name="statusbar_cellular">Mobilsignal</string>
     <string name="statusbar_cellular_two_sims">Mobilsignal, två SIM-kort</string>
     <string name="statusbar_mobile_data">Mobildata, %1$s</string>

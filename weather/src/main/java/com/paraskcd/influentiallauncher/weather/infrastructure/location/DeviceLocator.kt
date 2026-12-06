@@ -5,13 +5,17 @@ package com.paraskcd.influentiallauncher.weather.infrastructure.location
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.location.Address
 import android.location.Geocoder
 import android.location.Location
 import android.location.LocationManager
+import android.os.Build
 import androidx.core.content.ContextCompat
 import com.paraskcd.influentiallauncher.weather.domain.model.Place
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
 import javax.inject.Inject
@@ -27,12 +31,16 @@ class DeviceLocator @Inject constructor(
     suspend fun place(): Place? {
         val location = location() ?: return null
         val address = withTimeoutOrNull(TimeoutMs) {
-            suspendCancellableCoroutine { continuation ->
-                runCatching {
-                    Geocoder(context, Locale.getDefault()).getFromLocation(location.latitude, location.longitude, 1) { results ->
-                        continuation.resume(results.firstOrNull())
-                    }
-                }.onFailure { continuation.resume(null) }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                suspendCancellableCoroutine { continuation ->
+                    runCatching {
+                        Geocoder(context, Locale.getDefault()).getFromLocation(location.latitude, location.longitude, 1) { results ->
+                            continuation.resume(results.firstOrNull())
+                        }
+                    }.onFailure { continuation.resume(null) }
+                }
+            } else {
+                withContext(Dispatchers.IO) { legacyAddress(location) }
             }
         }
         return Place(
@@ -44,6 +52,11 @@ class DeviceLocator @Inject constructor(
             countryCode = address?.countryCode
         )
     }
+
+    @Suppress("DEPRECATION")
+    private fun legacyAddress(location: Location): Address? = runCatching {
+        Geocoder(context, Locale.getDefault()).getFromLocation(location.latitude, location.longitude, 1)?.firstOrNull()
+    }.getOrNull()
 
     @SuppressLint("MissingPermission")
     private suspend fun location(): Location? {

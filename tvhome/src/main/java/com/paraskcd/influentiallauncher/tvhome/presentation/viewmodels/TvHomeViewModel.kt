@@ -10,10 +10,10 @@ import androidx.lifecycle.viewModelScope
 import coil3.ImageLoader
 import com.paraskcd.couchremote.link.application.LinkClient
 import com.paraskcd.couchremote.link.domain.ports.SettingsStore
-import com.paraskcd.couchremote.remote.domain.TvInputs
 import com.paraskcd.couchremote.remote.infrastructure.DeviceName
 import com.paraskcd.influentiallauncher.apps.domain.model.AppId
 import com.paraskcd.influentiallauncher.apps.domain.ports.InstalledApps
+import com.paraskcd.influentiallauncher.tvhome.application.InputLabels
 import com.paraskcd.influentiallauncher.tvhome.application.PcSections
 import com.paraskcd.influentiallauncher.tvhome.application.Pins
 import com.paraskcd.influentiallauncher.tvhome.domain.model.HdmiInput
@@ -24,6 +24,7 @@ import com.paraskcd.influentiallauncher.tvhome.domain.ports.HdmiInputs
 import com.paraskcd.influentiallauncher.tvhome.domain.ports.PcLibrary
 import com.paraskcd.influentiallauncher.tvhome.domain.ports.TvApps
 import com.paraskcd.influentiallauncher.tvhome.domain.ports.TvInputSwitcher
+import com.paraskcd.influentiallauncher.tvhome.infrastructure.FeedUrls
 import com.paraskcd.influentiallauncher.tvhome.presentation.model.TvHomeState
 import com.paraskcd.influentiallauncher.tvwallpaper.application.WallpaperRotation
 import com.paraskcd.influentiallauncher.tvwallpaper.domain.model.Wallpaper
@@ -57,19 +58,25 @@ class TvHomeViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), null)
 
     private val installed = MutableStateFlow<List<TvApp>>(emptyList())
-    private val shownInputs = MutableStateFlow<List<HdmiInput>>(emptyList())
+    private val allInputs = MutableStateFlow<List<HdmiInput>>(emptyList())
+    private val tuner = MutableStateFlow<String?>(null)
     private val read = MutableStateFlow<LibraryRead>(LibraryRead.Pending)
 
-    val state: StateFlow<TvHomeState> = combine(installed, shownInputs, read, store.settings) { tvApps, hdmiInputs, library, settings ->
+    val state: StateFlow<TvHomeState> = combine(installed, allInputs, read, store.settings, tuner) { tvApps, everyInput, library, settings, tunerId ->
+        val hdmiInputs = everyInput.filter { it.shown }
         val pc = settings.paired
-        val pins = settings.pins ?: Pins.DEFAULTS
+        val pins = settings.pins ?: Pins.defaults(settings.pcInput)
+        val snapshot = (library as? LibraryRead.Answered)?.library
         TvHomeState(
             apps = tvApps,
             inputs = hdmiInputs,
             pins = pins,
-            pinned = Pins.resolve(pins, tvApps, hdmiInputs),
-            pc = PcSections.of(pc != null, settings.pcInput?.let(TvInputs::hdmiInputId) != null, library),
+            pinned = Pins.resolve(pins, tvApps, hdmiInputs, snapshot?.rows.orEmpty().flatMap { it.tiles }.distinctBy { it.id }),
+            pc = PcSections.of(pc != null, settings.pcInput != null, library),
             pcHost = pc?.host,
+            pcInputId = everyInput.firstOrNull { InputLabels.samePort(it.port, settings.pcInput) }?.inputId,
+            tunerId = tunerId,
+            pcWallpaper = pc?.host?.let { host -> snapshot?.wallpaper?.let { FeedUrls.wallpaper(host, it) } },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), TvHomeState())
 
@@ -81,7 +88,10 @@ class TvHomeViewModel @Inject constructor(
     fun refresh() {
         viewModelScope.launch {
             installed.value = withContext(Dispatchers.IO) { apps.installed() }
-            shownInputs.value = withContext(Dispatchers.IO) { hdmi.all().filter { it.shown } }
+            val all = withContext(Dispatchers.IO) { hdmi.all() }
+            allInputs.value = all
+            tuner.value = withContext(Dispatchers.IO) { hdmi.tuner() }
+            learnPcInput(all)
             refreshLibrary()
         }
     }
@@ -94,13 +104,15 @@ class TvHomeViewModel @Inject constructor(
 
     fun togglePin(pin: String) {
         viewModelScope.launch {
-            store.savePins(Pins.toggled(store.settings.first().pins ?: Pins.DEFAULTS, pin))
+            val settings = store.settings.first()
+            store.savePins(Pins.toggled(settings.pins ?: Pins.defaults(settings.pcInput), pin))
         }
     }
 
     fun openPcTile(tile: PcTile) {
         viewModelScope.launch {
-            val input = store.settings.first().pcInput?.let(TvInputs::hdmiInputId) ?: return@launch
+            val port = store.settings.first().pcInput
+            val input = allInputs.value.firstOrNull { InputLabels.samePort(it.port, port) }?.inputId ?: return@launch
             link.openTile(tile.id)
             inputs.switchTo(input)
         }
@@ -111,6 +123,12 @@ class TvHomeViewModel @Inject constructor(
 
     suspend fun iconLayers(app: TvApp, sizePx: Int, tint: Int, background: Int): Pair<Bitmap, Bitmap>? =
         icons.iconLayers(app.id(), sizePx, tint, background)?.let { it.plate to it.glyph }
+
+    private suspend fun learnPcInput(inputs: List<HdmiInput>) {
+        if (store.settings.first().pcInput != null || !link.reachable.value) return
+        val live = inputs.filter { it.connected }
+        if (live.size == 1) store.savePcInput(live.single().port)
+    }
 
     private fun TvApp.id() = AppId(packageName, activityName)
 

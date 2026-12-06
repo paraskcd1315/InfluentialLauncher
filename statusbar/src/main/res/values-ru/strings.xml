@@ -4,6 +4,7 @@
     <string name="statusbar_battery_charging">Батарея %1$d %%, заряжается</string>
     <string name="statusbar_wifi_connected">Wi-Fi подключён</string>
     <string name="statusbar_wifi_off">Wi-Fi не подключён</string>
+    <string name="statusbar_ethernet">Ethernet подключён</string>
     <string name="statusbar_cellular">Мобильная сеть</string>
     <string name="statusbar_cellular_two_sims">Мобильная сеть, две SIM-карты</string>
     <string name="statusbar_mobile_data">Мобильный интернет, %1$s</string>

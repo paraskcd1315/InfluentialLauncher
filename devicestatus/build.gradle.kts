@@ -8,6 +8,10 @@ plugins {
 
 android {
     namespace = "com.paraskcd.influentiallauncher.devicestatus"
+
+    defaultConfig {
+        minSdk = libs.versions.tvMinSdk.get().toInt()
+    }
 }
 
 dependencies {

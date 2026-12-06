@@ -7,9 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.paraskcd.influentiallauncher.tvhome.R
+import coil3.ImageLoader
+import com.paraskcd.influentiallauncher.tvhome.domain.model.PcTile
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PinnedItem
 import com.paraskcd.influentiallauncher.tvhome.domain.model.TvApp
-import com.paraskcd.couchremote.remote.domain.TvInputs
+import com.paraskcd.influentiallauncher.tvhome.presentation.utils.TileIcons
 
 @Composable
 fun PinnedTile(
@@ -17,6 +19,11 @@ fun PinnedTile(
     onOpenApp: (TvApp) -> Unit,
     onOpenInput: (String) -> Unit,
     onUnpin: (String) -> Unit,
+    pcInputId: String?,
+    tunerId: String?,
+    pcHost: String?,
+    images: ImageLoader,
+    onOpenPc: (PcTile) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val unpin = { onUnpin(item.pin) }
@@ -29,13 +36,23 @@ fun PinnedTile(
         )
         is PinnedItem.Input -> LabelTile(
             label = item.input.label,
+            icon = TileIcons.of(item.input, pcInputId),
             onClick = { onOpenInput(item.input.inputId) },
+            onLongClick = unpin,
+            modifier = modifier,
+        )
+        is PinnedItem.Pc -> if (pcHost != null) PcTileCard(
+            tile = item.tile,
+            host = pcHost,
+            images = images,
+            onClick = { onOpenPc(item.tile) },
             onLongClick = unpin,
             modifier = modifier,
         )
         is PinnedItem.LiveTv -> LabelTile(
             label = stringResource(R.string.tvhome_live_tv),
-            onClick = { onOpenInput(TvInputs.TUNER_INPUT_ID) },
+            icon = TileIcons.liveTv,
+            onClick = { tunerId?.let(onOpenInput) },
             onLongClick = unpin,
             modifier = modifier,
         )

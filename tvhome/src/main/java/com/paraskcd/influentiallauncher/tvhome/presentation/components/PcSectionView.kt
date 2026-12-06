@@ -20,6 +20,7 @@ import com.paraskcd.influentiallauncher.designsystem.tv.InfTvTileRow
 import com.paraskcd.influentiallauncher.designsystem.tv.InfTvTileSkeleton
 import com.paraskcd.influentiallauncher.designsystem.tv.InfTvType
 import com.paraskcd.influentiallauncher.tvhome.R
+import com.paraskcd.influentiallauncher.tvhome.application.Pins
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PcRowKind
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PcSection
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PcTile
@@ -32,6 +33,8 @@ fun LazyListScope.pcSectionRows(
     images: ImageLoader,
     onOpen: (PcTile) -> Unit,
     onFocusArt: (String?) -> Unit,
+    pins: List<String> = emptyList(),
+    onTogglePin: (String) -> Unit = { },
 ) {
     when (section) {
         PcSection.Loading -> item(key = PC_LOADING_KEY) {
@@ -52,6 +55,8 @@ fun LazyListScope.pcSectionRows(
                                 host = host,
                                 images = images,
                                 onClick = { onOpen(tile) },
+                                onLongClick = { onTogglePin(Pins.pc(tile.id)) },
+                                pinned = Pins.pc(tile.id) in pins,
                                 modifier = Modifier.onFocusChanged { state ->
                                     if (state.isFocused) onFocusArt(backdropOf(host, tile))
                                 },

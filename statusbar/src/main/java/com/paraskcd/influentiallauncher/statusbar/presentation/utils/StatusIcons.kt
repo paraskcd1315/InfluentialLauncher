@@ -10,6 +10,7 @@ import com.composables.icons.lucide.BatteryLow
 import com.composables.icons.lucide.BatteryMedium
 import com.composables.icons.lucide.BatteryWarning
 import com.composables.icons.lucide.KeyRound
+import com.composables.icons.lucide.EthernetPort
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.SignalHigh
 import com.composables.icons.lucide.Signal
@@ -39,6 +40,8 @@ object StatusIcons {
         status.percent < BatteryMediumBelow -> Lucide.BatteryMedium
         else -> Lucide.BatteryFull
     }
+
+    val ethernet: ImageVector get() = Lucide.EthernetPort
 
     fun wifi(status: WifiStatus): ImageVector {
         if (!status.connected) return Lucide.WifiOff

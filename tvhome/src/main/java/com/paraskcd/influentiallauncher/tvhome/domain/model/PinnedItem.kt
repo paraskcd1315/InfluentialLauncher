@@ -11,4 +11,6 @@ sealed interface PinnedItem {
     data class Input(override val pin: String, val input: HdmiInput) : PinnedItem
 
     data class LiveTv(override val pin: String) : PinnedItem
+
+    data class Pc(override val pin: String, val tile: PcTile) : PinnedItem
 }

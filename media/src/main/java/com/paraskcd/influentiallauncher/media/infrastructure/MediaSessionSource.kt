@@ -4,6 +4,7 @@
 package com.paraskcd.influentiallauncher.media.infrastructure
 
 import android.app.ActivityOptions
+import android.os.Build
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -94,9 +95,12 @@ class MediaSessionSource @Inject constructor(
 
     override fun open() {
         val controller = active ?: return
-        val options = ActivityOptions.makeBasic()
-            .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
-            .toBundle()
+        val basic = ActivityOptions.makeBasic()
+        val options = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            basic.setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED).toBundle()
+        } else {
+            basic.toBundle()
+        }
         val sent = controller.sessionActivity?.let { activity ->
             runCatching { activity.send(context, 0, null, null, null, null, options) }
                 .onFailure { Log.w(LogTag, "session activity failed", it) }

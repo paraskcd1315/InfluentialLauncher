@@ -7,4 +7,6 @@ import com.paraskcd.influentiallauncher.tvhome.domain.model.HdmiInput
 
 interface HdmiInputs {
     fun all(): List<HdmiInput>
+
+    fun tuner(): String?
 }

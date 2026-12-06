@@ -8,6 +8,10 @@ plugins {
 
 android {
     namespace = "com.paraskcd.influentiallauncher.timetracking"
+
+    defaultConfig {
+        minSdk = libs.versions.tvMinSdk.get().toInt()
+    }
     defaultConfig {
         buildConfigField("String", "TOGGL_API_TOKEN", "\"${personalSecret("TOGGL_API_TOKEN")}\"")
         buildConfigField("String", "KIMAI_URL", "\"${personalSecret("KIMAI_URL")}\"")

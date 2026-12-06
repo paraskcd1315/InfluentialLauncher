@@ -36,7 +36,8 @@ fun StatusPill(
     status: StatusState,
     modifier: Modifier = Modifier,
     active: Boolean = false,
-    onClick: () -> Unit = {}
+    onClick: (() -> Unit)? = {},
+    glass: Boolean = true
 ) {
     val shape = RoundedCornerShape(StatusBarMetrics.cornerRadius)
     val tint = InfTheme.colors.textPrimary
@@ -54,9 +55,9 @@ fun StatusPill(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
-            .infPanelSurface(shape, blurred = LocalWindowBlurred.current)
+            .then(if (glass) Modifier.infPanelSurface(shape, blurred = LocalWindowBlurred.current) else Modifier)
             .background(if (active) InfTheme.colors.brandTint else Color.Transparent, shape)
-            .clickable(onClickLabel = stringResource(R.string.statusbar_open_controls), onClick = onClick)
+            .then(if (onClick != null) Modifier.clickable(onClickLabel = stringResource(R.string.statusbar_open_controls), onClick = onClick) else Modifier)
             .heightIn(min = StatusBarMetrics.minHeight)
             .padding(horizontal = StatusBarMetrics.paddingHorizontal, vertical = StatusBarMetrics.paddingVertical)
     ) {
@@ -83,6 +84,13 @@ fun StatusPill(
                     color = tint,
                     modifier = Modifier.semantics { contentDescription = description }
                 )
+            } else if (status.ethernet) {
+                Icon(
+                    imageVector = StatusIcons.ethernet,
+                    contentDescription = stringResource(R.string.statusbar_ethernet),
+                    tint = tint,
+                    modifier = Modifier.size(StatusBarMetrics.iconSize)
+                )
             } else {
                 Icon(
                     imageVector = StatusIcons.wifi(status.wifi),
@@ -91,17 +99,19 @@ fun StatusPill(
                     modifier = Modifier.size(StatusBarMetrics.iconSize)
                 )
             }
-            Icon(
-                imageVector = StatusIcons.battery(status.battery),
-                contentDescription = batteryDescription,
-                tint = tint,
-                modifier = Modifier.size(StatusBarMetrics.iconSize)
-            )
-            Text(
-                text = stringResource(R.string.statusbar_battery_percent, status.battery.percent),
-                style = MaterialTheme.typography.labelLarge,
-                color = tint
-            )
+            if (status.battery.present) {
+                Icon(
+                    imageVector = StatusIcons.battery(status.battery),
+                    contentDescription = batteryDescription,
+                    tint = tint,
+                    modifier = Modifier.size(StatusBarMetrics.iconSize)
+                )
+                Text(
+                    text = stringResource(R.string.statusbar_battery_percent, status.battery.percent),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = tint
+                )
+            }
         }
     }
 }

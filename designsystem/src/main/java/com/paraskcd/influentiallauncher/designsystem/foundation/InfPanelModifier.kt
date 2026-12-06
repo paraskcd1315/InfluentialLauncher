@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
 import dev.chrisbanes.haze.HazeInput
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import dev.chrisbanes.haze.blur.HazeBlurStyle
 import dev.chrisbanes.haze.blur.HazeColorEffect
@@ -31,20 +32,21 @@ fun Modifier.infPanelSurface(shape: Shape, blurred: Boolean): Modifier {
 }
 
 @Composable
-fun Modifier.infHazeSurface(shape: Shape, area: InfHazeArea, alpha: Float = 1f): Modifier =
-    this.infHazeBlur(area, alpha, rounded = true, shape = shape).infPanelEdge(shape)
+fun Modifier.infHazeSurface(shape: Shape, area: InfHazeArea, alpha: Float = 1f, cutsSource: Boolean = true): Modifier =
+    this.infHazeBlur(area, alpha, rounded = true, shape = shape, cutsSource = cutsSource).infPanelEdge(shape)
 
 @Composable
-fun Modifier.infHazeBar(area: InfHazeArea, alpha: Float = 1f): Modifier =
-    this.infHazeBlur(area, alpha, rounded = false, shape = null)
+fun Modifier.infHazeBar(area: InfHazeArea, alpha: Float = 1f, cutsSource: Boolean = true): Modifier =
+    this.infHazeBlur(area, alpha, rounded = false, shape = null, cutsSource = cutsSource)
 
 @Composable
-private fun Modifier.infHazeBlur(area: InfHazeArea, alpha: Float, rounded: Boolean, shape: Shape?): Modifier {
+private fun Modifier.infHazeBlur(area: InfHazeArea, alpha: Float, rounded: Boolean, shape: Shape?, cutsSource: Boolean = true): Modifier {
     val tint = panelBase().copy(alpha = InfGlass.hazeTintAlpha)
     val key = remember { Any() }
     DisposableEffect(area, key) { onDispose { area.holes.remove(key) } }
+    if (!cutsSource) SideEffect { area.holes.remove(key) }
     return this
-        .infHazeHole(area, key, rounded)
+        .then(if (cutsSource) Modifier.infHazeHole(area, key, rounded) else Modifier)
         .then(if (shape != null) Modifier.clip(shape) else Modifier)
         .hazeBlur(
             input = HazeInput.Backdrop(area.state),

@@ -11,6 +11,9 @@ object FeedUrls {
 
     fun library(host: String): String = "$SCHEME$host:${ProtocolConstants.FEED_PORT}${ProtocolConstants.FEED_LIBRARY_PATH}"
 
+    fun wallpaper(host: String, stamp: String): String =
+        "$SCHEME$host:${ProtocolConstants.FEED_PORT}/${ProtocolConstants.FEED_WALLPAPER_SEGMENT}/${Uri.encode(stamp)}"
+
     fun art(host: String, slot: String, tileId: String): String =
         "$SCHEME$host:${ProtocolConstants.FEED_PORT}/${ProtocolConstants.FEED_ART_SEGMENT}/$slot/${Uri.encode(tileId)}"
 }

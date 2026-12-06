@@ -15,9 +15,11 @@ import com.paraskcd.influentiallauncher.tvhome.domain.ports.TvInputSwitcher
 import com.paraskcd.influentiallauncher.tvhome.infrastructure.FeedSigningInterceptor
 import com.paraskcd.influentiallauncher.tvhome.infrastructure.HttpPcLibrary
 import com.paraskcd.influentiallauncher.tvhome.infrastructure.PackageManagerTvApps
-import com.paraskcd.influentiallauncher.tvhome.infrastructure.TclInputSwitcher
+import com.paraskcd.influentiallauncher.tvhome.infrastructure.TvContractInputSwitcher
 import com.paraskcd.influentiallauncher.tvhome.infrastructure.TvSettingsHdmiInputs
 import com.paraskcd.influentiallauncher.tvhome.domain.ports.HdmiInputs
+import com.paraskcd.influentiallauncher.tvhome.domain.ports.CecDevices
+import com.paraskcd.influentiallauncher.tvhome.infrastructure.DumpCecDevices
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -35,13 +37,16 @@ abstract class TvHomeModule {
     abstract fun apps(apps: PackageManagerTvApps): TvApps
 
     @Binds
-    abstract fun switcher(switcher: TclInputSwitcher): TvInputSwitcher
+    abstract fun switcher(switcher: TvContractInputSwitcher): TvInputSwitcher
 
     @Binds
     abstract fun library(library: HttpPcLibrary): PcLibrary
 
     @Binds
     abstract fun hdmi(inputs: TvSettingsHdmiInputs): HdmiInputs
+
+    @Binds
+    abstract fun cec(devices: DumpCecDevices): CecDevices
 
     companion object {
         private const val ART_CACHE_FOLDER = "art"

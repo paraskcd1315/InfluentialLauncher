@@ -12,6 +12,8 @@ import com.paraskcd.influentiallauncher.tvhome.domain.model.PcTile
 import com.paraskcd.influentiallauncher.tvhome.domain.model.HdmiInput
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PinnedItem
 import com.paraskcd.influentiallauncher.tvhome.application.InputLabels
+import com.paraskcd.influentiallauncher.tvhome.application.CecTable
+import com.paraskcd.influentiallauncher.tvhome.domain.model.CecDevice
 import com.paraskcd.influentiallauncher.tvhome.domain.model.TvApp
 import com.paraskcd.influentiallauncher.tvhome.infrastructure.LibraryJson
 import com.paraskcd.influentiallauncher.tvhome.presentation.utils.TilePlates
@@ -97,7 +99,7 @@ class TvHomeLogicTest {
 
         val pc = HdmiInput("HDMI 2", "com.tcl.tvinput/.TvPassThroughService/HW16", "pc", connected = true)
 
-        val pinned = Pins.resolve(Pins.DEFAULTS, apps, listOf(pc))
+        val pinned = Pins.resolve(Pins.defaults(pc.port), apps, listOf(pc))
 
         assertEquals(apps[0], (pinned[0] as PinnedItem.App).app)
         assertEquals(apps[1], (pinned[1] as PinnedItem.App).app)
@@ -150,12 +152,29 @@ class TvHomeLogicTest {
         assertEquals("HDMI 1", HdmiInput("HDMI 1", "id", null, connected = true).label)
     }
 
-    @Test
-    fun theTvsCustomLabelsParse() {
-        val labels = InputLabels.parse("com.tcl.tvinput%2F.TvPassThroughService%2FHW16,pc:com.tcl.tvinput%2F.TvPassThroughService%2FHW15,PS5%20Pro")
 
-        assertEquals("pc", labels["com.tcl.tvinput/.TvPassThroughService/HW16"])
-        assertEquals("PS5 Pro", labels["com.tcl.tvinput/.TvPassThroughService/HW15"])
-        assertTrue(InputLabels.parse(null).isEmpty())
+    @Test
+    fun aGenericHdmiLabelIsNotAName() {
+        assertEquals(false, InputLabels.isDeviceName("HDMI 1"))
+        assertEquals(false, InputLabels.isDeviceName("hdmi2"))
+        assertTrue(InputLabels.isDeviceName("PlayStation 5"))
+    }
+
+    @Test
+    fun theCecTableNamesThePs5OnPortOne() {
+        val dump = """
+            mDeviceInfo: CEC: logical_address: 0x00 device_type: 0 cec_version: 5 vendor_id: 7173227 display_name: Smart TV power_status: 0 physical_address: 0x0000 port_id: 0
+          mDeviceInfos:
+            CEC: logical_address: 0x00 device_type: 0 cec_version: 5 vendor_id: 7173227 display_name: Smart TV power_status: 0 physical_address: 0x0000 port_id: 0
+            CEC: logical_address: 0x04 device_type: 4 cec_version: 5 vendor_id: 524358 display_name: PlayStation 5 power_status: 1 physical_address: 0x1000 port_id: 1
+        """.trimIndent()
+
+        assertEquals(listOf(CecDevice(1, "PlayStation 5", on = false, type = 4)), CecTable.parse(dump))
+    }
+
+    @Test
+    fun aPortLabelGivesItsNumber() {
+        assertEquals(2, InputLabels.portNumber("HDMI 2"))
+        assertEquals(null, InputLabels.portNumber("Live TV"))
     }
 }

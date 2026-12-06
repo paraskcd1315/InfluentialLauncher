@@ -5,5 +5,6 @@ package com.paraskcd.influentiallauncher.devicestatus.domain.model
 
 data class BatteryStatus(
     val percent: Int,
-    val charging: Boolean
+    val charging: Boolean,
+    val present: Boolean = true
 )

@@ -15,4 +15,7 @@ data class TvHomeState(
     val pinned: List<PinnedItem> = emptyList(),
     val pc: PcSection = PcSection.Loading,
     val pcHost: String? = null,
+    val pcInputId: String? = null,
+    val tunerId: String? = null,
+    val pcWallpaper: String? = null,
 )

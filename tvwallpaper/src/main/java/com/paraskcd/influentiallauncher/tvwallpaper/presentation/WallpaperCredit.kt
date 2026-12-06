@@ -23,7 +23,7 @@ fun WallpaperCredit(wallpaper: Wallpaper, modifier: Modifier = Modifier) {
     Column(modifier.padding(BackdropMetrics.creditInset)) {
         Text(
             text = wallpaper.caption,
-            style = MaterialTheme.typography.titleMedium.copy(shadow = shadow),
+            style = MaterialTheme.typography.labelMedium.copy(shadow = shadow),
             color = Color.White.copy(alpha = BackdropMetrics.CAPTION_ALPHA),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -32,7 +32,7 @@ fun WallpaperCredit(wallpaper: Wallpaper, modifier: Modifier = Modifier) {
         if (credit != null) {
             Text(
                 text = stringResource(R.string.wallpaper_credit, credit),
-                style = MaterialTheme.typography.labelMedium.copy(shadow = shadow),
+                style = MaterialTheme.typography.labelSmall.copy(shadow = shadow),
                 color = Color.White.copy(alpha = BackdropMetrics.CREDIT_ALPHA),
                 maxLines = 1,
             )

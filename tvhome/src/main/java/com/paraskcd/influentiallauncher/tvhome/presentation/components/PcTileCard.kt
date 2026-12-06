@@ -38,16 +38,25 @@ import com.paraskcd.influentiallauncher.designsystem.tv.InfTvMetrics
 private const val OPAQUE = 0xFF000000L
 
 @Composable
-fun PcTileCard(tile: PcTile, host: String, images: ImageLoader, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun PcTileCard(
+    tile: PcTile,
+    host: String,
+    images: ImageLoader,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    onLongClick: (() -> Unit)? = null,
+    pinned: Boolean = false,
+) {
     val rgb = TilePlates.rgb(tile.background)
-    val plate = rgb?.let { Color(it.toLong() or OPAQUE) } ?: InfTheme.colors.glassStrongBg
+    val plate = rgb?.let { Color(it.toLong() or OPAQUE) }
     val faces = TilePlates.faceSlots(tile)
     val onArt = faces.isNotEmpty()
     val lightPlate = !onArt && TilePlates.isLight(rgb)
     val logo = TilePlates.logoSlot(tile)
     val subtitle = tile.subtitle
     val opacity = if (tile.installed) 1f else TvHomeMetrics.NOT_INSTALLED_OPACITY
-    InfTvTile(onClick = onClick, modifier = modifier, background = plate) {
+    InfTvTile(onClick = onClick, onLongClick = onLongClick, modifier = modifier, background = plate) {
+        if (pinned) PinBadge(Modifier.align(Alignment.TopEnd))
         if (onArt) {
             TileFaces(host, tile.id, faces, tile.title, images, opacity)
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = InfTvMetrics.TILE_SHADE_ALPHA)))

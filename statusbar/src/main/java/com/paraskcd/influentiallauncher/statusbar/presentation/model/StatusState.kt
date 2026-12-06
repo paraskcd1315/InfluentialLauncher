@@ -12,8 +12,9 @@ data class StatusState(
     val battery: BatteryStatus,
     val wifi: WifiStatus,
     val cellular: CellularStatus,
-    val vpn: Boolean
+    val vpn: Boolean,
+    val ethernet: Boolean = false
 ) {
     val mobileData: MobileDataType?
-        get() = cellular.dataType.takeUnless { wifi.connected }
+        get() = cellular.dataType.takeUnless { wifi.connected || ethernet }
 }

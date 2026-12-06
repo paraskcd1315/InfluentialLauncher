@@ -13,6 +13,7 @@ object ClockMetrics {
     val heroTimeSize = 128.sp
     val heroDateSize = 28.sp
     val heroDateGap = 4.dp
+    val headerTimeSize = 30.sp
     val topGap = InfSpacing.s7
     val sideInset = InfSpacing.s6
     val dateGap = 2.dp

@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.Flow
 interface DeviceStatusSource {
     val battery: Flow<BatteryStatus>
     val wifi: Flow<WifiStatus>
+    val ethernet: Flow<Boolean>
     val cellular: Flow<CellularStatus>
     val vpn: Flow<Boolean>
     fun refresh()

@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.paraskcd.influentiallauncher.clock.presentation.utils.ClockFormat
@@ -31,6 +32,8 @@ import com.paraskcd.influentiallauncher.designsystem.theme.LocalWallpaperInk
 fun ClockHeader(
     modifier: Modifier = Modifier,
     sideInset: Dp = ClockMetrics.sideInset,
+    topGap: Dp = ClockMetrics.topGap,
+    timeSize: TextUnit = ClockMetrics.timeSize,
     viewModel: ClockViewModel = hiltViewModel()
 ) {
     val now by viewModel.now.collectAsStateWithLifecycle()
@@ -44,11 +47,11 @@ fun ClockHeader(
     Column(
         modifier = modifier
             .windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
-            .padding(start = sideInset, end = sideInset, top = ClockMetrics.topGap)
+            .padding(start = sideInset, end = sideInset, top = topGap)
     ) {
         Text(
             text = ClockFormat.time(now, locale),
-            style = MaterialTheme.typography.displayLarge.copy(fontSize = ClockMetrics.timeSize, shadow = shadow),
+            style = MaterialTheme.typography.displayLarge.copy(fontSize = timeSize, shadow = shadow),
             color = ink.content
         )
         Spacer(Modifier.height(ClockMetrics.dateGap))

@@ -18,6 +18,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Surface
+import com.paraskcd.influentiallauncher.designsystem.foundation.LocalInfHaze
+import com.paraskcd.influentiallauncher.designsystem.foundation.infHazeSurface
 import com.paraskcd.influentiallauncher.designsystem.foundation.infSpecularEdge
 import com.paraskcd.influentiallauncher.designsystem.theme.InfTheme
 
@@ -29,29 +31,32 @@ fun InfTvTile(
     width: Dp = InfTvMetrics.tileWidth,
     height: Dp = InfTvMetrics.tileHeight,
     shape: Shape = RoundedCornerShape(InfTvMetrics.tileRadius),
-    background: Color = InfTheme.colors.glassStrongBg,
+    background: Color? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val colors = InfTheme.colors
+    val area = LocalInfHaze.current.takeIf { background == null }
+    val fill = background ?: if (area != null) Color.Transparent else colors.glassStrongBg
     Surface(
         onClick = onClick,
         onLongClick = onLongClick,
         modifier = modifier.size(width, height),
         shape = ClickableSurfaceDefaults.shape(shape = shape),
         colors = ClickableSurfaceDefaults.colors(
-            containerColor = background,
+            containerColor = fill,
             contentColor = colors.textPrimary,
-            focusedContainerColor = background,
+            focusedContainerColor = fill,
             focusedContentColor = colors.textPrimary,
-            pressedContainerColor = background,
+            pressedContainerColor = fill,
             pressedContentColor = colors.textPrimary,
         ),
         border = ClickableSurfaceDefaults.border(
             border = Border(BorderStroke(InfTvMetrics.focusRing, Color.Transparent), shape = shape),
-            focusedBorder = Border(BorderStroke(InfTvMetrics.focusRing, colors.textPrimary), shape = shape),
+            focusedBorder = Border(BorderStroke(InfTvMetrics.focusRing, colors.brand), shape = shape),
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = InfTvMetrics.FOCUS_SCALE),
     ) {
-        Box(modifier = Modifier.fillMaxSize().infSpecularEdge(shape), contentAlignment = Alignment.Center, content = content)
+        val glass = if (area != null) Modifier.infHazeSurface(shape, area, cutsSource = false) else Modifier.infSpecularEdge(shape)
+        Box(modifier = Modifier.fillMaxSize().then(glass), contentAlignment = Alignment.Center, content = content)
     }
 }

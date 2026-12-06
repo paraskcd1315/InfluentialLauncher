@@ -76,7 +76,10 @@ internal object ThemedIconRenderer {
         } else {
             val iconSize = (sizePx * PlainIconScale).roundToInt()
             val source = icon.toBitmap().scale(iconSize, iconSize)
-            (silhouette(source) ?: source) to iconSize
+            val inner = withoutPlate(source)?.let { plateless ->
+                silhouette(plateless)?.takeUnless { it === plateless } ?: enclosed(plateless)
+            }
+            (inner ?: silhouette(source) ?: source) to iconSize
         }
     }
 
@@ -143,6 +146,66 @@ internal object ThemedIconRenderer {
         }
         if (visible < pixels.size * LogoCoverage) return null
         return createBitmap(width, height).apply { setPixels(pixels, 0, width, 0, 0, width, height) }
+    }
+
+    private fun withoutPlate(source: Bitmap): Bitmap? {
+        val width = source.width
+        val height = source.height
+        val corners = listOf(source.getPixel(0, 0), source.getPixel(width - 1, 0), source.getPixel(0, height - 1), source.getPixel(width - 1, height - 1))
+        if (corners.any { Color.alpha(it) < OpaqueAlpha }) return null
+        val plate = corners.groupingBy { it and QuantizeMask }.eachCount().maxBy { it.value }.key
+        val plateRed = Color.red(plate)
+        val plateGreen = Color.green(plate)
+        val plateBlue = Color.blue(plate)
+        val pixels = IntArray(width * height)
+        source.getPixels(pixels, 0, width, 0, 0, width, height)
+        var kept = 0
+        for (index in pixels.indices) {
+            val pixel = pixels[index]
+            val distance = abs(Color.red(pixel) - plateRed) + abs(Color.green(pixel) - plateGreen) + abs(Color.blue(pixel) - plateBlue)
+            if (distance < MinContrast) pixels[index] = Color.TRANSPARENT else kept++
+        }
+        if (kept < pixels.size * LogoCoverage) return null
+        return createBitmap(width, height).apply { setPixels(pixels, 0, width, 0, 0, width, height) }
+    }
+
+    private fun enclosed(plateless: Bitmap): Bitmap? {
+        val width = plateless.width
+        val height = plateless.height
+        val pixels = IntArray(width * height)
+        plateless.getPixels(pixels, 0, width, 0, 0, width, height)
+        val outside = BooleanArray(pixels.size)
+        val queue = ArrayDeque<Int>()
+        for (x in 0 until width) {
+            queue.add(x)
+            queue.add((height - 1) * width + x)
+        }
+        for (y in 0 until height) {
+            queue.add(y * width)
+            queue.add(y * width + width - 1)
+        }
+        while (queue.isNotEmpty()) {
+            val index = queue.removeFirst()
+            if (outside[index] || Color.alpha(pixels[index]) >= VisibleAlpha) continue
+            outside[index] = true
+            val x = index % width
+            val y = index / width
+            if (x > 0) queue.add(index - 1)
+            if (x < width - 1) queue.add(index + 1)
+            if (y > 0) queue.add(index - width)
+            if (y < height - 1) queue.add(index + width)
+        }
+        var holes = 0
+        val glyph = IntArray(pixels.size) { index ->
+            if (!outside[index] && Color.alpha(pixels[index]) < VisibleAlpha) {
+                holes++
+                Color.WHITE
+            } else {
+                Color.TRANSPARENT
+            }
+        }
+        if (holes < pixels.size * LogoCoverage) return null
+        return createBitmap(width, height).apply { setPixels(glyph, 0, width, 0, 0, width, height) }
     }
 
     private fun byLuminance(source: Bitmap, pixels: IntArray, opaque: List<Int>): Bitmap? {

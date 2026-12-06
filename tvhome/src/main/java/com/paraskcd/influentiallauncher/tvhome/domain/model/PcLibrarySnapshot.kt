@@ -3,4 +3,4 @@
 
 package com.paraskcd.influentiallauncher.tvhome.domain.model
 
-data class PcLibrarySnapshot(val accent: String?, val accentDeep: String?, val rows: List<PcRow>)
+data class PcLibrarySnapshot(val accent: String?, val accentDeep: String?, val rows: List<PcRow>, val wallpaper: String? = null)
