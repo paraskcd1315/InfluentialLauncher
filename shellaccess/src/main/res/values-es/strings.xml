@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shellaccess_pair_searching_title">Vinculando el acceso a la shell</string>
+    <string name="shellaccess_pair_searching_text">Abre \"Vincular dispositivo con código de vinculación\" en Depuración inalámbrica</string>
+    <string name="shellaccess_pair_code_title">Introduce el código de vinculación</string>
+    <string name="shellaccess_pair_code_text">Escribe el código de 6 dígitos que aparece en Depuración inalámbrica</string>
+    <string name="shellaccess_pair_code_label">Código de vinculación</string>
+    <string name="shellaccess_pair_action">Vincular</string>
+    <string name="shellaccess_pair_channel">Vinculación del acceso a la shell</string>
+</resources>

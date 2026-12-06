@@ -101,7 +101,8 @@ fun Taskbar(
 
 private fun centerOffset(length: Dp, count: Int, showStart: Boolean): Dp {
     val start = if (showStart) TaskbarMetrics.startSize else 0.dp
+    val gaps = if (showStart) count else (count - 1).coerceAtLeast(0)
     val content = TaskbarMetrics.barPaddingHorizontal * 2 + start +
-        (TaskbarMetrics.pinIconSize + TaskbarMetrics.itemGap) * count
+        TaskbarMetrics.pinIconSize * count + TaskbarMetrics.itemGap * gaps
     return ((length - content) / 2).coerceAtLeast(0.dp)
 }

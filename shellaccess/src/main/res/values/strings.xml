@@ -6,4 +6,5 @@
     <string name="shellaccess_pair_code_text">Type the 6-digit code shown in Wireless debugging</string>
     <string name="shellaccess_pair_code_label">Pairing code</string>
     <string name="shellaccess_pair_action">Pair</string>
+    <string name="shellaccess_pair_channel">Shell access pairing</string>
 </resources>

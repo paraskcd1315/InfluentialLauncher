@@ -51,7 +51,6 @@ class HomeScreenViewModel @Inject constructor(
     val showLabels: StateFlow<Boolean> = settingsStore.settings
         .map { it.showLabels }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(StopTimeoutMs), true)
-
     val signals: StateFlow<AppSignals> = signalsSource.signals
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(StopTimeoutMs), AppSignals.None)
 

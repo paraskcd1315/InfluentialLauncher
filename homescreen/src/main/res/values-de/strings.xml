@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_remove_app">%1$s vom Startbildschirm entfernen</string>
+    <string name="home_remove_title">%1$s vom Startbildschirm entfernen?</string>
+    <string name="home_remove_confirm">Vom Startbildschirm entfernen</string>
+    <string name="home_cancel">Abbrechen</string>
+    <string name="home_add_page">Seite hinzufügen</string>
+    <string name="home_open_page">Seite %1$d öffnen</string>
+    <string name="home_is_home">Startseite</string>
+    <string name="home_make_home">Als Startseite festlegen</string>
+    <string name="home_delete_page">Seite löschen</string>
+    <string name="home_delete_title">Seite %1$d löschen?</string>
+    <string name="home_delete_confirm">Seite und ihre Apps löschen</string>
+    <string name="home_edit">Startbildschirm bearbeiten</string>
+    <string name="home_pin_taskbar">An Taskleiste anheften</string>
+    <string name="home_unpin_taskbar">Von Taskleiste lösen</string>
+    <string name="home_info">App-Info</string>
+    <string name="home_uninstall">Deinstallieren</string>
+    <string name="home_done">Fertig</string>
+    <string name="home_close">App schließen</string>
+    <string name="home_force_stop">Beenden erzwingen</string>
+    <string name="home_clear_storage">Speicher leeren</string>
+    <string name="home_clear_storage_title">Speicher von %1$s leeren?</string>
+    <string name="home_clear_storage_confirm">Speicher leeren</string>
+    <string name="home_clear_storage_cancel">Abbrechen</string>
+    <string name="home_data_usage">Datennutzung</string>
+    <string name="home_icon">Symbol</string>
+    <string name="home_icon_loading">Symbolpakete werden gesucht…</string>
+    <string name="home_icon_no_packs">Es sind keine Symbolpakete installiert.</string>
+    <string name="home_icon_search">Symbole suchen</string>
+    <string name="home_icon_clear">Suche löschen</string>
+    <string name="home_icon_default">Standardsymbol verwenden</string>
+    <string name="home_data_week">Letzte 7 Tage</string>
+    <string name="home_data_mobile">Mobil</string>
+    <string name="home_data_wifi">WLAN</string>
+    <string name="home_data_grant">Nutzungszugriff erlauben</string>
+    <string name="home_data_grant_text">Erlaube den Nutzungszugriff, damit der Launcher die Datennutzung dieser App lesen kann.</string>
+    <string name="homescreen_bytes_gb">%1$.2f GB</string>
+    <string name="homescreen_bytes_mb">%1$.1f MB</string>
+    <string name="homescreen_bytes_kb">%1$.0f KB</string>
+    <string name="homescreen_bytes_b">%1$d B</string>
+    <plurals name="home_notification_badge">
+        <item quantity="one">%1$d Benachrichtigung</item>
+        <item quantity="other">%1$d Benachrichtigungen</item>
+    </plurals>
+</resources>

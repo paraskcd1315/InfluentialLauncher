@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="statusbar_battery">Batterij %1$d%%</string>
+    <string name="statusbar_battery_charging">Batterij %1$d%%, wordt opgeladen</string>
+    <string name="statusbar_wifi_connected">Wifi verbonden</string>
+    <string name="statusbar_wifi_off">Wifi niet verbonden</string>
+    <string name="statusbar_cellular">Mobiel signaal</string>
+    <string name="statusbar_cellular_two_sims">Mobiel signaal, twee simkaarten</string>
+    <string name="statusbar_mobile_data">Mobiele data, %1$s</string>
+    <string name="statusbar_vpn">VPN verbonden</string>
+    <string name="statusbar_open_controls">Snelle instellingen openen</string>
+    <string name="statusbar_search">Zoeken</string>
+</resources>

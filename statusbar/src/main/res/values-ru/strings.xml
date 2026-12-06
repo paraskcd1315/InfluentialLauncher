@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="statusbar_battery">Батарея %1$d %%</string>
+    <string name="statusbar_battery_charging">Батарея %1$d %%, заряжается</string>
+    <string name="statusbar_wifi_connected">Wi-Fi подключён</string>
+    <string name="statusbar_wifi_off">Wi-Fi не подключён</string>
+    <string name="statusbar_cellular">Мобильная сеть</string>
+    <string name="statusbar_cellular_two_sims">Мобильная сеть, две SIM-карты</string>
+    <string name="statusbar_mobile_data">Мобильный интернет, %1$s</string>
+    <string name="statusbar_vpn">VPN подключён</string>
+    <string name="statusbar_open_controls">Открыть быстрые настройки</string>
+    <string name="statusbar_search">Поиск</string>
+</resources>

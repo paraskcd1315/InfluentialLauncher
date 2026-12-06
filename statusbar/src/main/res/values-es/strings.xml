@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="statusbar_battery">Batería al %1$d %%</string>
+    <string name="statusbar_battery_charging">Batería al %1$d %%, cargando</string>
+    <string name="statusbar_wifi_connected">Wi-Fi conectado</string>
+    <string name="statusbar_wifi_off">Wi-Fi no conectado</string>
+    <string name="statusbar_cellular">Señal móvil</string>
+    <string name="statusbar_cellular_two_sims">Señal móvil, dos tarjetas SIM</string>
+    <string name="statusbar_mobile_data">Datos móviles, %1$s</string>
+    <string name="statusbar_vpn">VPN conectada</string>
+    <string name="statusbar_open_controls">Abrir ajustes rápidos</string>
+    <string name="statusbar_search">Buscar</string>
+</resources>

@@ -5,9 +5,10 @@ package com.paraskcd.influentiallauncher.glance.presentation.sheets
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -40,6 +41,7 @@ import com.paraskcd.influentiallauncher.weather.domain.model.WeatherSourceName
 import com.paraskcd.influentiallauncher.windowing.presentation.InfSheetWindow
 import com.paraskcd.influentiallauncher.windowing.presentation.LocalWindowBlurred
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WeatherSheet(
     state: WeatherSheetState?,
@@ -86,7 +88,7 @@ fun WeatherSheet(
             verticalArrangement = Arrangement.spacedBy(InfSpacing.s5),
             modifier = Modifier
                 .fillMaxWidth()
-                .windowInsetsPadding(WindowInsets.navigationBars)
+                .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility)
                 .padding(vertical = InfSpacing.s5)
         ) {
             if (current.loading) {

@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.ime
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.runtime.Composable
 import androidx.compose.animation.core.Animatable
@@ -126,7 +126,7 @@ fun StartMenuHost(
     val ime = with(density) { WindowInsets.ime.getBottom(density).toDp() }
     val landscape = isLandscape()
     val layoutDirection = LocalLayoutDirection.current
-    val navigationBottom = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
+    val navigationBottom = with(density) { WindowInsets.navigationBarsIgnoringVisibility.getBottom(density).toDp() }
     val cutoutStart = with(density) { WindowInsets.displayCutout.getLeft(density, layoutDirection).toDp() }
     val tabsBottom = navigationBottom + StartMenuMetrics.windowGap
     val baseBottom = if (landscape) tabsBottom + StartMenuMetrics.tabsStrip + StartMenuMetrics.windowGap else bottomOffset

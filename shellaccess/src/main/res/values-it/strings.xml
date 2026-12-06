@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shellaccess_pair_searching_title">Associazione dell\'accesso alla shell</string>
+    <string name="shellaccess_pair_searching_text">Apri \"Accoppia dispositivo con codice di accoppiamento\" in Debug wireless</string>
+    <string name="shellaccess_pair_code_title">Inserisci il codice di accoppiamento</string>
+    <string name="shellaccess_pair_code_text">Digita il codice a 6 cifre mostrato in Debug wireless</string>
+    <string name="shellaccess_pair_code_label">Codice di accoppiamento</string>
+    <string name="shellaccess_pair_action">Accoppia</string>
+    <string name="shellaccess_pair_channel">Associazione dell\'accesso alla shell</string>
+</resources>

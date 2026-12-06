@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shellaccess_pair_searching_title">Shell-toegang koppelen</string>
+    <string name="shellaccess_pair_searching_text">Open \"Apparaat koppelen met koppelingscode\" in Draadloze foutopsporing</string>
+    <string name="shellaccess_pair_code_title">Voer de koppelingscode in</string>
+    <string name="shellaccess_pair_code_text">Typ de 6-cijferige code uit Draadloze foutopsporing</string>
+    <string name="shellaccess_pair_code_label">Koppelingscode</string>
+    <string name="shellaccess_pair_action">Koppelen</string>
+    <string name="shellaccess_pair_channel">Koppeling van shell-toegang</string>
+</resources>

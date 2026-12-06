@@ -96,6 +96,13 @@ object DialogWindowSetup {
         }
     }
 
+    fun setNavigationBar(window: Window, visible: Boolean) {
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            if (visible) show(WindowInsetsCompat.Type.navigationBars()) else hide(WindowInsetsCompat.Type.navigationBars())
+        }
+    }
+
     fun setBlur(window: Window, radius: Int) {
         window.setBackgroundBlurRadius(radius)
     }

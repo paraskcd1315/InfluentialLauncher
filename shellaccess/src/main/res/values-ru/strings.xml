@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shellaccess_pair_searching_title">Подключение доступа к оболочке</string>
+    <string name="shellaccess_pair_searching_text">Откройте «Подключить устройство с помощью кода» в разделе «Отладка по Wi-Fi»</string>
+    <string name="shellaccess_pair_code_title">Введите код подключения</string>
+    <string name="shellaccess_pair_code_text">Введите 6-значный код из раздела «Отладка по Wi-Fi»</string>
+    <string name="shellaccess_pair_code_label">Код подключения</string>
+    <string name="shellaccess_pair_action">Подключить</string>
+    <string name="shellaccess_pair_channel">Подключение доступа к оболочке</string>
+</resources>

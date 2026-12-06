@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="taskbar_start">Пуск</string>
+    <string name="taskbar_edit">Изменить главный экран</string>
+    <string name="taskbar_unpin">Открепить от панели задач</string>
+    <string name="taskbar_pin_start">Закрепить в «Пуске»</string>
+    <string name="taskbar_unpin_start">Открепить от «Пуска»</string>
+    <string name="taskbar_info">О приложении</string>
+    <string name="taskbar_uninstall">Удалить</string>
+    <string name="taskbar_close">Закрыть приложение</string>
+    <string name="taskbar_force_stop">Остановить</string>
+    <string name="taskbar_clear_storage">Очистить хранилище</string>
+    <string name="taskbar_data_usage">Передача данных</string>
+    <string name="taskbar_icon">Значок</string>
+</resources>

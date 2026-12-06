@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shellaccess_pair_searching_title">شیل رسائی جوڑی جا رہی ہے</string>
+    <string name="shellaccess_pair_searching_text">وائرلیس ڈی بگنگ میں \"جوڑنے کے کوڈ سے آلہ جوڑیں\" کھولیں</string>
+    <string name="shellaccess_pair_code_title">جوڑنے کا کوڈ درج کریں</string>
+    <string name="shellaccess_pair_code_text">وائرلیس ڈی بگنگ میں دکھایا گیا 6 ہندسوں کا کوڈ لکھیں</string>
+    <string name="shellaccess_pair_code_label">جوڑنے کا کوڈ</string>
+    <string name="shellaccess_pair_action">جوڑیں</string>
+    <string name="shellaccess_pair_channel">شیل رسائی جوڑنا</string>
+</resources>

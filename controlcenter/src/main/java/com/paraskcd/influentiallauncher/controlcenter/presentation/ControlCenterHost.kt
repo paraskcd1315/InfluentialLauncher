@@ -7,11 +7,12 @@ import android.view.Gravity
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -60,15 +61,16 @@ fun ControlCenterHost(
     val density = LocalDensity.current
     val screenHeight = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
     val farEdge = with(density) {
-        if (fromTop) WindowInsets.navigationBars.getBottom(density).toDp() else WindowInsets.statusBarsIgnoringVisibility.getTop(density).toDp()
+        if (fromTop) WindowInsets.navigationBarsIgnoringVisibility.getBottom(density).toDp() else WindowInsets.statusBarsIgnoringVisibility.getTop(density).toDp()
     }
     val maxHeight = screenHeight - offsetY - farEdge - ControlCenterMetrics.screenMargin
     InfWindow(
         cornerRadius = ControlCenterMetrics.cornerRadius,
         onDismissRequest = onClose,
-        gravity = if (fromTop) Gravity.TOP or Gravity.START else Gravity.BOTTOM or Gravity.END,
-        offsetX = offsetX,
+        gravity = if (fromTop) Gravity.TOP or Gravity.START else Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL,
+        offsetX = if (fromTop) offsetX else 0.dp,
         offsetY = offsetY,
+        widthFraction = if (fromTop) null else widthFraction,
         visible = shown,
         focusable = true
     ) {
@@ -79,7 +81,7 @@ fun ControlCenterHost(
         )
         Box(
             modifier = Modifier
-                .width(width)
+                .then(if (fromTop) Modifier.width(width) else Modifier.fillMaxWidth())
                 .heightIn(max = maxHeight)
                 .graphicsLayer {
                     val rise = (1f - progress) * size.height * ControlCenterMetrics.riseFraction

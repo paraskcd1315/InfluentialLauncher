@@ -20,7 +20,7 @@
     <string name="startmenu_empty">No apps match</string>
     <string name="startmenu_favourites">Favourites</string>
     <string name="startmenu_call">Call</string>
-    <string name="startmenu_whatsapp">WhatsApp</string>
+    <string name="startmenu_whatsapp" translatable="false">WhatsApp</string>
     <string name="startmenu_favourite_contact">Add to favourites</string>
     <string name="startmenu_unfavourite_contact">Remove from favourites</string>
     <string name="startmenu_open_contact">Open contact</string>
@@ -33,7 +33,7 @@
     <string name="startmenu_next_day">Next day</string>
     <string name="startmenu_no_events">No events</string>
     <string name="startmenu_all_day">All day</string>
-    <string name="startmenu_event_time">%1$s – %2$s</string>
+    <string name="startmenu_event_time" translatable="false">%1$s – %2$s</string>
     <string name="startmenu_settings_section">Start menu</string>
     <string name="startmenu_settings_apps">Apps tab</string>
     <string name="startmenu_settings_calendar">Calendar tab</string>
@@ -66,6 +66,10 @@
     <string name="startmenu_about_open_failed">Couldn\'t open the link</string>
     <string name="startmenu_settings_running_dots">Running dots and open bars</string>
     <string name="startmenu_settings_badges">Notification badges</string>
+    <string name="startmenu_settings_search_pill">Search pill</string>
+    <string name="startmenu_settings_status_pill">Status pill</string>
+    <string name="startmenu_settings_system_status_bar">System status bar for what is hidden</string>
+    <string name="startmenu_settings_navigation_bar">Navigation bar</string>
     <string name="startmenu_settings_start_button">Start button on the taskbar</string>
     <string name="startmenu_settings_tint_panels">Tint panels with the accent colour</string>
     <string name="startmenu_settings_icon_pack">Icon pack</string>
@@ -73,14 +77,14 @@
     <string name="startmenu_pick_date">Pick a date</string>
     <string name="startmenu_previous_year">Previous year</string>
     <string name="startmenu_next_year">Next year</string>
-    <string name="startmenu_tracker_toggl">Toggl</string>
-    <string name="startmenu_tracker_kimai">Kimai</string>
+    <string name="startmenu_tracker_toggl" translatable="false">Toggl</string>
+    <string name="startmenu_tracker_kimai" translatable="false">Kimai</string>
     <string name="startmenu_tracker_setup">This build has no %1$s key. Add it to secrets.properties and build again.</string>
     <string name="startmenu_tracker_failed">%1$s did not answer.</string>
     <string name="startmenu_total">%1$dh %2$02dm</string>
     <string name="startmenu_today_total">Today · %1$s</string>
     <string name="startmenu_today_week_total">Today · %1$s · Week · %2$s</string>
-    <string name="startmenu_week_of">%1$s / %2$s</string>
+    <string name="startmenu_week_of" translatable="false">%1$s / %2$s</string>
     <string name="startmenu_calendar_allow">Show calendar events</string>
     <string name="startmenu_timer_start">Start timer</string>
     <string name="startmenu_timer_stop">Stop timer</string>
@@ -104,7 +108,7 @@
     <string name="startmenu_settings_first_day">First day off</string>
     <string name="startmenu_settings_last_day">Last day off</string>
     <string name="startmenu_settings_only_day">Only %1$s</string>
-    <string name="startmenu_settings_run">%1$s – %2$s</string>
+    <string name="startmenu_settings_run" translatable="false">%1$s – %2$s</string>
     <string name="startmenu_settings_remove">Remove %1$s</string>
     <plurals name="startmenu_settings_days">
         <item quantity="one">%1$d day</item>

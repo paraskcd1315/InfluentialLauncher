@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_remove_app">Ta bort %1$s från hemskärmen</string>
+    <string name="home_remove_title">Ta bort %1$s från hemskärmen?</string>
+    <string name="home_remove_confirm">Ta bort från hemskärmen</string>
+    <string name="home_cancel">Avbryt</string>
+    <string name="home_add_page">Lägg till sida</string>
+    <string name="home_open_page">Öppna sida %1$d</string>
+    <string name="home_is_home">Startsida</string>
+    <string name="home_make_home">Gör det här till startsidan</string>
+    <string name="home_delete_page">Radera sida</string>
+    <string name="home_delete_title">Radera sida %1$d?</string>
+    <string name="home_delete_confirm">Radera sidan och dess appar</string>
+    <string name="home_edit">Redigera hemskärmen</string>
+    <string name="home_pin_taskbar">Fäst i aktivitetsfältet</string>
+    <string name="home_unpin_taskbar">Lossa från aktivitetsfältet</string>
+    <string name="home_info">Appinfo</string>
+    <string name="home_uninstall">Avinstallera</string>
+    <string name="home_done">Klar</string>
+    <string name="home_close">Stäng appen</string>
+    <string name="home_force_stop">Tvångsavsluta</string>
+    <string name="home_clear_storage">Rensa lagringsutrymme</string>
+    <string name="home_clear_storage_title">Rensa lagringsutrymmet för %1$s?</string>
+    <string name="home_clear_storage_confirm">Rensa lagringsutrymme</string>
+    <string name="home_clear_storage_cancel">Avbryt</string>
+    <string name="home_data_usage">Dataanvändning</string>
+    <string name="home_icon">Ikon</string>
+    <string name="home_icon_loading">Letar efter ikonpaket…</string>
+    <string name="home_icon_no_packs">Inga ikonpaket är installerade.</string>
+    <string name="home_icon_search">Sök ikoner</string>
+    <string name="home_icon_clear">Rensa sökningen</string>
+    <string name="home_icon_default">Använd standardikonen</string>
+    <string name="home_data_week">Senaste 7 dagarna</string>
+    <string name="home_data_mobile">Mobil</string>
+    <string name="home_data_wifi">Wifi</string>
+    <string name="home_data_grant">Tillåt användningsåtkomst</string>
+    <string name="home_data_grant_text">Tillåt användningsåtkomst så att startprogrammet kan läsa den här appens dataanvändning.</string>
+    <string name="homescreen_bytes_gb">%1$.2f GB</string>
+    <string name="homescreen_bytes_mb">%1$.1f MB</string>
+    <string name="homescreen_bytes_kb">%1$.0f kB</string>
+    <string name="homescreen_bytes_b">%1$d B</string>
+    <plurals name="home_notification_badge">
+        <item quantity="one">%1$d avisering</item>
+        <item quantity="other">%1$d aviseringar</item>
+    </plurals>
+</resources>

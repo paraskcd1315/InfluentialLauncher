@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_remove_app">Remover %1$s do ecrã principal</string>
+    <string name="home_remove_title">Remover %1$s do ecrã principal?</string>
+    <string name="home_remove_confirm">Remover do ecrã principal</string>
+    <string name="home_cancel">Cancelar</string>
+    <string name="home_add_page">Adicionar página</string>
+    <string name="home_open_page">Abrir a página %1$d</string>
+    <string name="home_is_home">Página principal</string>
+    <string name="home_make_home">Tornar esta a página principal</string>
+    <string name="home_delete_page">Eliminar página</string>
+    <string name="home_delete_title">Eliminar a página %1$d?</string>
+    <string name="home_delete_confirm">Eliminar a página e as suas apps</string>
+    <string name="home_edit">Editar ecrã principal</string>
+    <string name="home_pin_taskbar">Afixar na barra de tarefas</string>
+    <string name="home_unpin_taskbar">Desafixar da barra de tarefas</string>
+    <string name="home_info">Informações da app</string>
+    <string name="home_uninstall">Desinstalar</string>
+    <string name="home_done">Concluído</string>
+    <string name="home_close">Fechar app</string>
+    <string name="home_force_stop">Forçar paragem</string>
+    <string name="home_clear_storage">Limpar armazenamento</string>
+    <string name="home_clear_storage_title">Limpar o armazenamento de %1$s?</string>
+    <string name="home_clear_storage_confirm">Limpar armazenamento</string>
+    <string name="home_clear_storage_cancel">Cancelar</string>
+    <string name="home_data_usage">Utilização de dados</string>
+    <string name="home_icon">Ícone</string>
+    <string name="home_icon_loading">A procurar pacotes de ícones…</string>
+    <string name="home_icon_no_packs">Não há pacotes de ícones instalados.</string>
+    <string name="home_icon_search">Pesquisar ícones</string>
+    <string name="home_icon_clear">Limpar pesquisa</string>
+    <string name="home_icon_default">Usar o ícone predefinido</string>
+    <string name="home_data_week">Últimos 7 dias</string>
+    <string name="home_data_mobile">Móveis</string>
+    <string name="home_data_wifi">Wi-Fi</string>
+    <string name="home_data_grant">Permitir acesso à utilização</string>
+    <string name="home_data_grant_text">Permita o acesso à utilização para que o launcher possa ler a utilização de dados desta app.</string>
+    <string name="homescreen_bytes_gb">%1$.2f GB</string>
+    <string name="homescreen_bytes_mb">%1$.1f MB</string>
+    <string name="homescreen_bytes_kb">%1$.0f KB</string>
+    <string name="homescreen_bytes_b">%1$d B</string>
+    <plurals name="home_notification_badge">
+        <item quantity="one">%1$d notificação</item>
+        <item quantity="other">%1$d notificações</item>
+    </plurals>
+</resources>

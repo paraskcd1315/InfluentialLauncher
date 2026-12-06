@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="taskbar_start">Inici</string>
+    <string name="taskbar_edit">Edita la pantalla d\'inici</string>
+    <string name="taskbar_unpin">Deixa de fixar a la barra de tasques</string>
+    <string name="taskbar_pin_start">Fixa a l\'Inici</string>
+    <string name="taskbar_unpin_start">Deixa de fixar a l\'Inici</string>
+    <string name="taskbar_info">Informació de l\'aplicació</string>
+    <string name="taskbar_uninstall">Desinstal·la</string>
+    <string name="taskbar_close">Tanca l\'aplicació</string>
+    <string name="taskbar_force_stop">Força l\'aturada</string>
+    <string name="taskbar_clear_storage">Esborra l\'emmagatzematge</string>
+    <string name="taskbar_data_usage">Ús de dades</string>
+    <string name="taskbar_icon">Icona</string>
+</resources>

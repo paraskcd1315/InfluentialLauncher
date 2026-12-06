@@ -23,7 +23,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.mandatorySystemGestures
+import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxSize
@@ -62,6 +63,9 @@ import androidx.core.content.ContextCompat
 import androidx.core.util.Consumer
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.runtime.collectAsState
+import com.paraskcd.influentiallauncher.infrastructure.SystemStatusIcons
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.paraskcd.influentiallauncher.clock.presentation.ClockHeader
@@ -248,14 +252,29 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
         controlOpen = false
         hiddenFor = DesktopAction.App
     }
-    val systemBarShown = startShown || homeOverview || fade.value <= DesktopMetrics.searchStatusBarAlpha
+    val homeStatusMode = when {
+        !desktopSettings.showSystemStatusBar -> null
+        !desktopSettings.showClock && !desktopSettings.showStatusPill -> SystemStatusIcons.Mode.Everything
+        !desktopSettings.showClock -> SystemStatusIcons.Mode.ClockOnly
+        !desktopSettings.showStatusPill -> SystemStatusIcons.Mode.IconsOnly
+        else -> null
+    }
+    val systemBarShown = startShown || homeOverview || fade.value <= DesktopMetrics.searchStatusBarAlpha || homeStatusMode != null
     LaunchedEffect(systemBarShown) { DialogWindowSetup.setStatusBar(activity.window, visible = systemBarShown) }
+    LaunchedEffect(desktopSettings.showNavigationBar) {
+        DialogWindowSetup.setNavigationBar(activity.window, visible = desktopSettings.showNavigationBar)
+    }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+    LaunchedEffect(homeStatusMode, startShown, homeOverview, resumed) {
+        viewModel.showStatusIcons(homeStatusMode.takeIf { resumed && !startShown && !homeOverview })
+    }
     val landscape = isLandscape()
     var headerHeight by remember { mutableStateOf(0.dp) }
     val layoutDirection = LocalLayoutDirection.current
     val cutoutStart = with(density) { WindowInsets.displayCutout.getLeft(density, layoutDirection).toDp() }
     val statusTop = with(density) { WindowInsets.statusBarsIgnoringVisibility.getTop(density).toDp() }
-    val navigationBottom = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
+    val navigationBottom = with(density) { WindowInsets.navigationBarsIgnoringVisibility.getBottom(density).toDp() }
     val taskbarEdge = if (landscape) maxOf(DesktopMetrics.landscapeInset, cutoutStart + DesktopMetrics.windowGap)
         else screenWidth * (1f - TaskbarLayout.widthFraction) / 2f
     val landscapeGridMargin = maxOf(statusTop, navigationBottom) + DesktopMetrics.windowGap
@@ -266,6 +285,8 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
     val gridInk = rememberWallpaperInk(gridBounds, windowSize)
     val pillTop = statusTop + DesktopMetrics.windowGap
     val belowPill = pillTop + StatusBarLayout.height + DesktopMetrics.windowGap
+    val searchPillShown = desktopSettings.showSearchPill && searchAvailable.value
+    val pillRow = if (searchPillShown || desktopSettings.showStatusPill) StatusBarLayout.height + DesktopMetrics.windowGap else 0.dp
     val introZoom = if (introPlaying) 1f - fade.value else 0f
     val chrome by animateFloatAsState(
         targetValue = if (homeOverview) 0f else 1f,
@@ -302,6 +323,12 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
         }
     )
     val barsWidth = rememberUpdatedState(if (landscape) with(density) { aboveTaskbar.toPx() } else 0f)
+    val systemEdge = rememberUpdatedState(
+        maxOf(
+            WindowInsets.mandatorySystemGestures.getBottom(density),
+            WindowInsets.navigationBarsIgnoringVisibility.getBottom(density)
+        ).toFloat()
+    )
     val peekAllowed = rememberUpdatedState(!landscape)
 
     Box(
@@ -317,6 +344,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
                 if (startOpen || controlOpen || hidden || homeOverview) return@pointerInput
                 var dragged = 0f
                 var fromBars = false
+                var fromSystemEdge = false
                 var peeking = false
                 val tracker = VelocityTracker()
                 detectVerticalDragGestures(
@@ -324,11 +352,13 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
                         dragged = 0f
                         peeking = false
                         tracker.resetTracking()
+                        fromSystemEdge = start.y >= size.height - systemEdge.value
                         fromBars = start.y >= size.height - barsHeight.value || start.x >= size.width - barsWidth.value
                     },
                     onDragEnd = {
                         val velocityUp = -tracker.calculateVelocity().y
                         when {
+                            fromSystemEdge -> Unit
                             fromBars -> openStartBySwipe.onEnd(velocityUp)
                             peeking -> if (SearchPeekRelease.opens(-dragged / swipeDistance, velocityUp, flingVelocity)) {
                                 peek.commit(velocityUp)
@@ -344,6 +374,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
                     },
                     onDragCancel = {
                         when {
+                            fromSystemEdge -> Unit
                             fromBars -> openStartBySwipe.onEnd(0f)
                             peeking -> {
                                 peek.cancel(0f)
@@ -353,6 +384,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
                         }
                     },
                     onVerticalDrag = { change, amount ->
+                        if (fromSystemEdge) return@detectVerticalDragGestures
                         change.consume()
                         tracker.addPosition(change.uptimeMillis, change.position)
                         if (fromBars) {
@@ -418,7 +450,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
                         headerShown -> headerHeight + DesktopMetrics.windowGap
                         else -> statusTop + DesktopMetrics.windowGap
                     },
-                    bottom = if (landscape) landscapeGridMargin else aboveTaskbar + StatusBarLayout.height + DesktopMetrics.windowGap
+                    bottom = if (landscape) landscapeGridMargin else aboveTaskbar + pillRow
                 )
                 .onGloballyPositioned { gridBounds = it.boundsInWindow() }
                 .graphicsLayer {
@@ -443,7 +475,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
     StatusBarHost(
         offsetX = taskbarEdge,
         offsetY = if (landscape) pillTop else aboveTaskbar,
-        visible = !startShown && !barsHidden && !homeOverview,
+        visible = desktopSettings.showStatusPill && !startShown && !barsHidden && !homeOverview,
         alpha = chromeAlpha,
         active = controlOpen && controlsReady,
         onClick = { if (controlsReady) controlOpen = !controlOpen else NotificationShade.expandSettings(activity) },
@@ -453,7 +485,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
     SearchPillHost(
         offsetX = taskbarEdge,
         offsetY = if (landscape) navigationBottom + DesktopMetrics.windowGap else aboveTaskbar,
-        visible = searchAvailable.value && !startShown && !barsHidden && !homeOverview,
+        visible = searchPillShown && !startShown && !barsHidden && !homeOverview,
         onClick = {
             controlOpen = false
             hiddenFor = DesktopAction.Search
@@ -464,7 +496,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
     ControlCenterHost(
         open = controlOpen && !hidden,
         offsetX = taskbarEdge,
-        offsetY = if (landscape) belowPill else aboveTaskbar + StatusBarLayout.height + DesktopMetrics.windowGap,
+        offsetY = if (landscape) belowPill else aboveTaskbar + pillRow,
         widthFraction = TaskbarLayout.widthFraction,
         onClose = { controlOpen = false },
         fromTop = landscape,
@@ -477,7 +509,7 @@ fun Desktop(activity: ComponentActivity, viewModel: DesktopViewModel = hiltViewM
         open = startShown && !hidden,
         swipe = startSwipe,
         tabsOffsetY = aboveTaskbar,
-        bottomOffset = aboveTaskbar + StatusBarLayout.height + DesktopMetrics.windowGap,
+        bottomOffset = aboveTaskbar + pillRow,
         endOffset = aboveTaskbar,
         onClose = { startOpen = false },
         onAppLaunched = appLaunched

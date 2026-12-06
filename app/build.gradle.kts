@@ -31,13 +31,18 @@ android {
 
     defaultConfig {
         applicationId = "com.paraskcd.influentiallauncher"
-        versionCode = 56
-        versionName = "2.12.9"
+        versionCode = 64
+        versionName = "2.13.0"
         resValue("string", "app_name", "Influential Launcher")
     }
 
     buildFeatures {
         resValues = true
+    }
+
+    androidResources {
+        generateLocaleConfig = true
+        localeFilters += listOf("en", "es", "de", "fr", "nl", "ca", "it", "pt", "sv", "ru", "hi", "ur")
     }
 
     packaging {

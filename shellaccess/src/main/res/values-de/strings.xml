@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shellaccess_pair_searching_title">Shell-Zugriff wird gekoppelt</string>
+    <string name="shellaccess_pair_searching_text">Öffne „Gerät über einen Kopplungscode koppeln“ unter Debugging über WLAN</string>
+    <string name="shellaccess_pair_code_title">Kopplungscode eingeben</string>
+    <string name="shellaccess_pair_code_text">Gib den 6-stelligen Code aus Debugging über WLAN ein</string>
+    <string name="shellaccess_pair_code_label">Kopplungscode</string>
+    <string name="shellaccess_pair_action">Koppeln</string>
+    <string name="shellaccess_pair_channel">Kopplung des Shell-Zugriffs</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_remove_app">Убрать %1$s с главного экрана</string>
+    <string name="home_remove_title">Убрать %1$s с главного экрана?</string>
+    <string name="home_remove_confirm">Убрать с главного экрана</string>
+    <string name="home_cancel">Отмена</string>
+    <string name="home_add_page">Добавить страницу</string>
+    <string name="home_open_page">Открыть страницу %1$d</string>
+    <string name="home_is_home">Главная страница</string>
+    <string name="home_make_home">Сделать главной страницей</string>
+    <string name="home_delete_page">Удалить страницу</string>
+    <string name="home_delete_title">Удалить страницу %1$d?</string>
+    <string name="home_delete_confirm">Удалить страницу и её приложения</string>
+    <string name="home_edit">Изменить главный экран</string>
+    <string name="home_pin_taskbar">Закрепить на панели задач</string>
+    <string name="home_unpin_taskbar">Открепить от панели задач</string>
+    <string name="home_info">О приложении</string>
+    <string name="home_uninstall">Удалить</string>
+    <string name="home_done">Готово</string>
+    <string name="home_close">Закрыть приложение</string>
+    <string name="home_force_stop">Остановить</string>
+    <string name="home_clear_storage">Очистить хранилище</string>
+    <string name="home_clear_storage_title">Очистить хранилище приложения %1$s?</string>
+    <string name="home_clear_storage_confirm">Очистить хранилище</string>
+    <string name="home_clear_storage_cancel">Отмена</string>
+    <string name="home_data_usage">Передача данных</string>
+    <string name="home_icon">Значок</string>
+    <string name="home_icon_loading">Поиск наборов значков…</string>
+    <string name="home_icon_no_packs">Наборы значков не установлены.</string>
+    <string name="home_icon_search">Поиск значков</string>
+    <string name="home_icon_clear">Очистить поиск</string>
+    <string name="home_icon_default">Стандартный значок</string>
+    <string name="home_data_week">Последние 7 дней</string>
+    <string name="home_data_mobile">Мобильная сеть</string>
+    <string name="home_data_wifi">Wi-Fi</string>
+    <string name="home_data_grant">Разрешить доступ к истории использования</string>
+    <string name="home_data_grant_text">Разрешите доступ к истории использования, чтобы лаунчер мог читать расход трафика этого приложения.</string>
+    <string name="homescreen_bytes_gb">%1$.2f ГБ</string>
+    <string name="homescreen_bytes_mb">%1$.1f МБ</string>
+    <string name="homescreen_bytes_kb">%1$.0f КБ</string>
+    <string name="homescreen_bytes_b">%1$d Б</string>
+    <plurals name="home_notification_badge">
+        <item quantity="one">%1$d уведомление</item>
+        <item quantity="few">%1$d уведомления</item>
+        <item quantity="many">%1$d уведомлений</item>
+        <item quantity="other">%1$d уведомления</item>
+    </plurals>
+</resources>

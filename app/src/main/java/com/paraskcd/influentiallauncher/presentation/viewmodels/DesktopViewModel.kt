@@ -9,6 +9,8 @@ import androidx.lifecycle.viewModelScope
 import com.paraskcd.influentiallauncher.apps.domain.model.AppId
 import com.paraskcd.influentiallauncher.apps.domain.model.IconStyle
 import com.paraskcd.influentiallauncher.apps.domain.ports.InstalledApps
+import com.paraskcd.influentiallauncher.infrastructure.SystemStatusIcons
+import kotlinx.coroutines.launch
 import com.paraskcd.influentiallauncher.settings.domain.model.LauncherSettings
 import com.paraskcd.influentiallauncher.settings.domain.ports.SettingsStore
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,8 +22,13 @@ import javax.inject.Inject
 @HiltViewModel
 class DesktopViewModel @Inject constructor(
     settingsStore: SettingsStore,
-    private val installedApps: InstalledApps
+    private val installedApps: InstalledApps,
+    private val statusIcons: SystemStatusIcons
 ) : ViewModel() {
+
+    fun showStatusIcons(mode: SystemStatusIcons.Mode?) {
+        viewModelScope.launch { statusIcons.show(mode) }
+    }
 
     val settings: StateFlow<LauncherSettings> = settingsStore.settings
         .stateIn(viewModelScope, SharingStarted.Eagerly, LauncherSettings())

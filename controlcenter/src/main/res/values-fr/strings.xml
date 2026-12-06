@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controlcenter_wifi">Wi-Fi</string>
+    <string name="controlcenter_bluetooth">Bluetooth</string>
+    <string name="controlcenter_airplane">Mode Avion</string>
+    <string name="controlcenter_mobile_data">Données mobiles</string>
+    <string name="controlcenter_flashlight">Lampe de poche</string>
+    <string name="controlcenter_dnd">Ne pas déranger</string>
+    <string name="controlcenter_battery_saver">Économiseur de batterie</string>
+    <string name="controlcenter_night_light">Éclairage nocturne</string>
+    <string name="controlcenter_dark_mode">Mode sombre</string>
+    <string name="controlcenter_rotation_lock">Verrouillage de la rotation</string>
+    <string name="controlcenter_location">Localisation</string>
+    <string name="controlcenter_more">Plus de paramètres %1$s</string>
+    <string name="controlcenter_brightness">Luminosité</string>
+    <string name="controlcenter_auto_brightness">Luminosité automatique</string>
+    <string name="controlcenter_volume">Volume</string>
+    <string name="controlcenter_volume_panel">Plus de réglages du volume</string>
+    <string name="controlcenter_settings">Paramètres</string>
+    <string name="controlcenter_access_pair">Associez l\'accès au shell dans les Paramètres pour contrôler le Wi-Fi, le Bluetooth et plus</string>
+    <string name="controlcenter_option_on">Activer</string>
+    <string name="controlcenter_option_off">Désactiver</string>
+    <string name="controlcenter_option_settings">Ouvrir dans les Paramètres</string>
+</resources>

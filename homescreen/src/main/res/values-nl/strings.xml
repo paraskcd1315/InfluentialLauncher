@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_remove_app">%1$s van het startscherm verwijderen</string>
+    <string name="home_remove_title">%1$s van het startscherm verwijderen?</string>
+    <string name="home_remove_confirm">Van startscherm verwijderen</string>
+    <string name="home_cancel">Annuleren</string>
+    <string name="home_add_page">Pagina toevoegen</string>
+    <string name="home_open_page">Pagina %1$d openen</string>
+    <string name="home_is_home">Startpagina</string>
+    <string name="home_make_home">Instellen als startpagina</string>
+    <string name="home_delete_page">Pagina verwijderen</string>
+    <string name="home_delete_title">Pagina %1$d verwijderen?</string>
+    <string name="home_delete_confirm">Pagina en apps verwijderen</string>
+    <string name="home_edit">Startscherm bewerken</string>
+    <string name="home_pin_taskbar">Vastmaken aan taakbalk</string>
+    <string name="home_unpin_taskbar">Losmaken van taakbalk</string>
+    <string name="home_info">App-info</string>
+    <string name="home_uninstall">Verwijderen</string>
+    <string name="home_done">Klaar</string>
+    <string name="home_close">App sluiten</string>
+    <string name="home_force_stop">Gedwongen stoppen</string>
+    <string name="home_clear_storage">Opslag wissen</string>
+    <string name="home_clear_storage_title">Opslag van %1$s wissen?</string>
+    <string name="home_clear_storage_confirm">Opslag wissen</string>
+    <string name="home_clear_storage_cancel">Annuleren</string>
+    <string name="home_data_usage">Datagebruik</string>
+    <string name="home_icon">Pictogram</string>
+    <string name="home_icon_loading">Zoeken naar pictogrampakketten…</string>
+    <string name="home_icon_no_packs">Er zijn geen pictogrampakketten geïnstalleerd.</string>
+    <string name="home_icon_search">Pictogrammen zoeken</string>
+    <string name="home_icon_clear">Zoekopdracht wissen</string>
+    <string name="home_icon_default">Standaardpictogram gebruiken</string>
+    <string name="home_data_week">Afgelopen 7 dagen</string>
+    <string name="home_data_mobile">Mobiel</string>
+    <string name="home_data_wifi">Wifi</string>
+    <string name="home_data_grant">Gebruikstoegang toestaan</string>
+    <string name="home_data_grant_text">Sta gebruikstoegang toe zodat de launcher het datagebruik van deze app kan lezen.</string>
+    <string name="homescreen_bytes_gb">%1$.2f GB</string>
+    <string name="homescreen_bytes_mb">%1$.1f MB</string>
+    <string name="homescreen_bytes_kb">%1$.0f KB</string>
+    <string name="homescreen_bytes_b">%1$d B</string>
+    <plurals name="home_notification_badge">
+        <item quantity="one">%1$d melding</item>
+        <item quantity="other">%1$d meldingen</item>
+    </plurals>
+</resources>
