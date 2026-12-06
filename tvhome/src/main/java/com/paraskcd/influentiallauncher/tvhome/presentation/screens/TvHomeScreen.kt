@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -24,6 +25,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.paraskcd.couchremote.remote.domain.TvInputs
+import com.paraskcd.influentiallauncher.clock.presentation.ClockHero
 import com.paraskcd.influentiallauncher.designsystem.theme.InfTheme
 import com.paraskcd.influentiallauncher.designsystem.theme.InfluentialTheme
 import com.paraskcd.influentiallauncher.designsystem.tv.InfTenFootScaffold
@@ -38,10 +40,14 @@ import com.paraskcd.influentiallauncher.tvhome.presentation.components.TvAppIcon
 import com.paraskcd.influentiallauncher.tvhome.presentation.components.pcSectionRows
 import com.paraskcd.influentiallauncher.tvhome.presentation.utils.TvHomeMetrics
 import com.paraskcd.influentiallauncher.tvhome.presentation.viewmodels.TvHomeViewModel
+import com.paraskcd.influentiallauncher.tvwallpaper.presentation.BackdropImage
+import com.paraskcd.influentiallauncher.tvwallpaper.presentation.WallpaperBackdrop
+import com.paraskcd.influentiallauncher.tvwallpaper.presentation.WallpaperCredit
 
 @Composable
 fun TvHomeScreen(viewModel: TvHomeViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val wallpaper by viewModel.wallpaper.collectAsStateWithLifecycle()
     val firstTile = remember { FocusRequester() }
     var focusPlaced by remember { mutableStateOf(false) }
     var focusArt by remember { mutableStateOf<String?>(null) }
@@ -68,7 +74,19 @@ fun TvHomeScreen(viewModel: TvHomeViewModel = hiltViewModel()) {
             )
         }
         CompositionLocalProvider(LocalTvAppIcons provides icons) {
-            InfTenFootScaffold(backdrop = { }, hero = { }) {
+            val art = focusArt
+            InfTenFootScaffold(
+                backdrop = {
+                    WallpaperBackdrop(
+                        image = if (art != null) BackdropImage(art, viewModel.images) else wallpaper?.let { BackdropImage(it.url) },
+                    )
+                },
+                hero = {
+                    ClockHero(Modifier.align(Alignment.Center))
+                    val shown = wallpaper
+                    if (art == null && shown != null) WallpaperCredit(shown, Modifier.align(Alignment.BottomStart))
+                },
+            ) {
                 if (appsLoaded && state.pinned.isNotEmpty()) {
                     item(key = ROW_PINNED) {
                         InfTvTileRow(title = stringResource(R.string.tvhome_row_pinned)) {

@@ -25,6 +25,8 @@ import com.paraskcd.influentiallauncher.tvhome.domain.ports.PcLibrary
 import com.paraskcd.influentiallauncher.tvhome.domain.ports.TvApps
 import com.paraskcd.influentiallauncher.tvhome.domain.ports.TvInputSwitcher
 import com.paraskcd.influentiallauncher.tvhome.presentation.model.TvHomeState
+import com.paraskcd.influentiallauncher.tvwallpaper.application.WallpaperRotation
+import com.paraskcd.influentiallauncher.tvwallpaper.domain.model.Wallpaper
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,8 +50,12 @@ class TvHomeViewModel @Inject constructor(
     private val inputs: TvInputSwitcher,
     private val library: PcLibrary,
     private val icons: InstalledApps,
+    rotation: WallpaperRotation,
     val images: ImageLoader,
 ) : AndroidViewModel(application) {
+    val wallpaper: StateFlow<Wallpaper?> = rotation.current()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), null)
+
     private val installed = MutableStateFlow<List<TvApp>>(emptyList())
     private val shownInputs = MutableStateFlow<List<HdmiInput>>(emptyList())
     private val read = MutableStateFlow<LibraryRead>(LibraryRead.Pending)
