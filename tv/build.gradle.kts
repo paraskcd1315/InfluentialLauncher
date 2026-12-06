@@ -36,6 +36,7 @@ dependencies {
     implementation(project(":designsystem"))
     implementation(project(":clock"))
     implementation(project(":tvhome"))
+    implementation(project(":tvwallpaper"))
     implementation("com.paraskcd.couchremote:remote")
     implementation("com.paraskcd.couchremote:link")
     implementation("com.paraskcd.couchremote:pairing")
