@@ -25,6 +25,7 @@ fun PinnedTile(
     images: ImageLoader,
     onOpenPc: (PcTile) -> Unit,
     modifier: Modifier = Modifier,
+    onPcArt: (String?) -> Unit = { },
 ) {
     val unpin = { onUnpin(item.pin) }
     when (item) {
@@ -48,6 +49,7 @@ fun PinnedTile(
             onClick = { onOpenPc(item.tile) },
             onLongClick = unpin,
             modifier = modifier,
+            onArt = onPcArt,
         )
         is PinnedItem.LiveTv -> LabelTile(
             label = stringResource(R.string.tvhome_live_tv),

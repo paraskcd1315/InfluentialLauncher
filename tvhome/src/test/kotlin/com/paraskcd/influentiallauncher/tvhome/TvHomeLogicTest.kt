@@ -14,6 +14,7 @@ import com.paraskcd.influentiallauncher.tvhome.domain.model.PinnedItem
 import com.paraskcd.influentiallauncher.tvhome.application.InputLabels
 import com.paraskcd.influentiallauncher.tvhome.application.CecTable
 import com.paraskcd.influentiallauncher.tvhome.application.WeatherRelay
+import com.paraskcd.influentiallauncher.tvhome.application.ArtTwins
 import com.paraskcd.influentiallauncher.weather.domain.model.WeatherCondition
 import com.paraskcd.influentiallauncher.tvhome.domain.model.CecDevice
 import com.paraskcd.influentiallauncher.tvhome.domain.model.TvApp
@@ -183,5 +184,14 @@ class TvHomeLogicTest {
     @Test
     fun everyWeatherConditionHasTheSkyOfTheSameName() {
         WeatherCondition.entries.forEach { assertEquals(it.name, WeatherRelay.skyOf(it).name) }
+    }
+
+    @Test
+    fun aTvAppBorrowsThePicturesOfThePcTileWithItsName() {
+        val app = TvApp("tv.example.video", "Main", "YouTube")
+        val bare = PcTile("site:other", "YouTube", null, true, null, emptySet())
+        val pictured = PcTile("site:youtube", "youtube ", null, true, null, setOf("logo"), faces = 3)
+        assertEquals(pictured, ArtTwins.of(app, listOf(bare, pictured)))
+        assertNull(ArtTwins.of(app, listOf(bare)))
     }
 }

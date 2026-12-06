@@ -9,11 +9,9 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.Text
 import coil3.ImageLoader
-import com.paraskcd.couchremote.protocol.domain.ProtocolConstants
 import com.paraskcd.influentiallauncher.designsystem.theme.InfTheme
 import com.paraskcd.influentiallauncher.designsystem.tv.InfTvMetrics
 import com.paraskcd.influentiallauncher.designsystem.tv.InfTvTileRow
@@ -24,7 +22,6 @@ import com.paraskcd.influentiallauncher.tvhome.application.Pins
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PcRowKind
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PcSection
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PcTile
-import com.paraskcd.influentiallauncher.tvhome.infrastructure.FeedUrls
 import com.paraskcd.influentiallauncher.tvhome.presentation.utils.TvHomeMetrics
 
 fun LazyListScope.pcSectionRows(
@@ -57,9 +54,7 @@ fun LazyListScope.pcSectionRows(
                                 onClick = { onOpen(tile) },
                                 onLongClick = { onTogglePin(Pins.pc(tile.id)) },
                                 pinned = Pins.pc(tile.id) in pins,
-                                modifier = Modifier.onFocusChanged { state ->
-                                    if (state.isFocused) onFocusArt(backdropOf(host, tile))
-                                },
+                                onArt = onFocusArt,
                             )
                         }
                     }
@@ -68,9 +63,6 @@ fun LazyListScope.pcSectionRows(
         }
     }
 }
-
-private fun backdropOf(host: String, tile: PcTile): String? =
-    if (ProtocolConstants.FEED_BACKDROP_SLOT in tile.art) FeedUrls.art(host, ProtocolConstants.FEED_BACKDROP_SLOT, tile.id) else null
 
 @Composable
 private fun PcMessage(@StringRes message: Int) {

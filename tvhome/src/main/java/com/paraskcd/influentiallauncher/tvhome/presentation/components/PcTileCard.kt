@@ -15,10 +15,16 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
@@ -46,6 +52,7 @@ fun PcTileCard(
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
     pinned: Boolean = false,
+    onArt: (String?) -> Unit = { },
 ) {
     val rgb = TilePlates.rgb(tile.background)
     val plate = rgb?.let { Color(it.toLong() or OPAQUE) }
@@ -55,10 +62,18 @@ fun PcTileCard(
     val logo = TilePlates.logoSlot(tile)
     val subtitle = tile.subtitle
     val opacity = if (tile.installed) 1f else TvHomeMetrics.NOT_INSTALLED_OPACITY
-    InfTvTile(onClick = onClick, onLongClick = onLongClick, modifier = modifier, background = plate) {
+    var focused by remember { mutableStateOf(false) }
+    var shown by remember(tile.id, faces) { mutableStateOf(faces.firstOrNull()) }
+    LaunchedEffect(focused, shown) { if (focused) onArt(shown?.let { FeedUrls.art(host, it, tile.id) }) }
+    InfTvTile(
+        onClick = onClick,
+        onLongClick = onLongClick,
+        modifier = modifier.onFocusChanged { focused = it.isFocused },
+        background = plate,
+    ) {
         if (pinned) PinBadge(Modifier.align(Alignment.TopEnd))
         if (onArt) {
-            TileFaces(host, tile.id, faces, tile.title, images, opacity)
+            TileFaces(host, tile.id, faces, tile.title, images, opacity, onShown = { shown = it })
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = InfTvMetrics.TILE_SHADE_ALPHA)))
         }
         Column(

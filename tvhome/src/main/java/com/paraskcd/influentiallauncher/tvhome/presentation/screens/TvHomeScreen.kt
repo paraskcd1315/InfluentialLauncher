@@ -42,7 +42,13 @@ import com.paraskcd.influentiallauncher.designsystem.tv.InfTenFootScaffold
 import com.paraskcd.influentiallauncher.designsystem.tv.InfTvTileRow
 import com.paraskcd.influentiallauncher.tvhome.R
 import com.paraskcd.influentiallauncher.tvhome.application.Pins
+import com.paraskcd.influentiallauncher.tvhome.domain.model.PcTile
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PinnedItem
+import com.paraskcd.influentiallauncher.tvhome.domain.model.TvApp
+import com.paraskcd.influentiallauncher.tvhome.application.ArtTwins
+import com.paraskcd.influentiallauncher.tvhome.infrastructure.FeedUrls
+import com.paraskcd.influentiallauncher.tvhome.presentation.utils.TilePlates
+import kotlinx.coroutines.delay
 import com.paraskcd.influentiallauncher.tvhome.presentation.components.AppTile
 import com.paraskcd.influentiallauncher.tvhome.presentation.components.LabelTile
 import com.paraskcd.influentiallauncher.tvhome.presentation.components.LocalTvAppIcons
@@ -65,8 +71,22 @@ fun TvHomeScreen(homePresses: Int = 0, viewModel: TvHomeViewModel = hiltViewMode
     val firstTile = remember { FocusRequester() }
     var focusPlaced by remember { mutableStateOf(false) }
     var focusArt by remember { mutableStateOf<String?>(null) }
+    var artTwin by remember { mutableStateOf<PcTile?>(null) }
     val appsLoaded = state.apps.isNotEmpty()
-    val clearArt = Modifier.onFocusChanged { if (it.isFocused) focusArt = null }
+    val clearArt = Modifier.onFocusChanged {
+        if (it.isFocused) {
+            artTwin = null
+            focusArt = null
+        }
+    }
+    val pcArt = { url: String? ->
+        artTwin = null
+        focusArt = url
+    }
+    val twinArt = { app: TvApp ->
+        val twin = ArtTwins.of(app, state.pcTiles)
+        if (twin == null) clearArt else Modifier.onFocusChanged { if (it.isFocused) artTwin = twin }
+    }
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val toTop = Modifier.onFocusChanged { focus ->
@@ -79,7 +99,23 @@ fun TvHomeScreen(homePresses: Int = 0, viewModel: TvHomeViewModel = hiltViewMode
     }
     val pinnedOnTop = appsLoaded && state.pinned.isNotEmpty()
     val inputArt = { port: String ->
-        Modifier.onFocusChanged { if (it.isFocused) focusArt = if (port == state.pcInputId) state.pcWallpaper else null }
+        Modifier.onFocusChanged {
+            if (it.isFocused) {
+                artTwin = null
+                focusArt = if (port == state.pcInputId) state.pcWallpaper else null
+            }
+        }
+    }
+    LaunchedEffect(artTwin, state.pcHost) {
+        val twin = artTwin ?: return@LaunchedEffect
+        val host = state.pcHost ?: return@LaunchedEffect
+        val slots = TilePlates.faceSlots(twin)
+        var index = 0
+        while (slots.isNotEmpty()) {
+            focusArt = FeedUrls.art(host, slots[index], twin.id)
+            delay(TvHomeMetrics.FACE_EVERY_MS)
+            index = (index + 1) % slots.size
+        }
     }
     BackHandler { }
     LifecycleResumeEffect(Unit) {
@@ -148,8 +184,13 @@ fun TvHomeScreen(homePresses: Int = 0, viewModel: TvHomeViewModel = hiltViewMode
                                     pcHost = state.pcHost,
                                     images = viewModel.images,
                                     onOpenPc = viewModel::openPcTile,
-                                    modifier = (if (item is PinnedItem.Input) inputArt(item.input.inputId) else clearArt)
-                                        .then(if (index == 0) Modifier.focusRequester(firstTile) else Modifier),
+                                    onPcArt = pcArt,
+                                    modifier = when (item) {
+                                        is PinnedItem.Input -> inputArt(item.input.inputId)
+                                        is PinnedItem.App -> twinArt(item.app)
+                                        is PinnedItem.Pc -> Modifier
+                                        is PinnedItem.LiveTv -> clearArt
+                                    }.then(if (index == 0) Modifier.focusRequester(firstTile) else Modifier),
                                 )
                             }
                         }
@@ -194,7 +235,7 @@ fun TvHomeScreen(homePresses: Int = 0, viewModel: TvHomeViewModel = hiltViewMode
                                     onClick = { viewModel.openApp(app) },
                                     onLongClick = { viewModel.togglePin(Pins.app(app.packageName)) },
                                     pinned = Pins.app(app.packageName) in state.pins,
-                                    modifier = clearArt,
+                                    modifier = twinArt(app),
                                 )
                             }
                         }
@@ -205,7 +246,7 @@ fun TvHomeScreen(homePresses: Int = 0, viewModel: TvHomeViewModel = hiltViewMode
                     host = state.pcHost,
                     images = viewModel.images,
                     onOpen = viewModel::openPcTile,
-                    onFocusArt = { focusArt = it },
+                    onFocusArt = pcArt,
                     pins = state.pins,
                     onTogglePin = viewModel::togglePin,
                 )

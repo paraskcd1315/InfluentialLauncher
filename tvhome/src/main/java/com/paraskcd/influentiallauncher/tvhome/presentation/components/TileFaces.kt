@@ -7,6 +7,7 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
@@ -20,7 +21,15 @@ import kotlinx.coroutines.delay
 import kotlin.random.Random
 
 @Composable
-fun TileFaces(host: String, tileId: String, slots: List<String>, title: String, images: ImageLoader, opacity: Float) {
+fun TileFaces(
+    host: String,
+    tileId: String,
+    slots: List<String>,
+    title: String,
+    images: ImageLoader,
+    opacity: Float,
+    onShown: (String) -> Unit = { },
+) {
     val current by produceState(slots.first(), slots) {
         var index = 0
         while (slots.size > 1) {
@@ -29,6 +38,7 @@ fun TileFaces(host: String, tileId: String, slots: List<String>, title: String, 
             value = slots[index]
         }
     }
+    LaunchedEffect(current) { onShown(current) }
     Crossfade(targetState = current, animationSpec = tween(TvHomeMetrics.FACE_FADE_MS), label = "tileFace") { slot ->
         AsyncImage(
             model = FeedUrls.art(host, slot, tileId),

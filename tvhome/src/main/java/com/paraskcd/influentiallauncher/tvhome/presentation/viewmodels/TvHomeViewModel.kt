@@ -67,16 +67,18 @@ class TvHomeViewModel @Inject constructor(
         val pc = settings.paired
         val pins = settings.pins ?: Pins.defaults(settings.pcInput)
         val snapshot = (library as? LibraryRead.Answered)?.library
+        val pcTiles = snapshot?.rows.orEmpty().flatMap { it.tiles }.distinctBy { it.id }
         TvHomeState(
             apps = tvApps,
             inputs = hdmiInputs,
             pins = pins,
-            pinned = Pins.resolve(pins, tvApps, hdmiInputs, snapshot?.rows.orEmpty().flatMap { it.tiles }.distinctBy { it.id }),
+            pinned = Pins.resolve(pins, tvApps, hdmiInputs, pcTiles),
             pc = PcSections.of(pc != null, settings.pcInput != null, library),
             pcHost = pc?.host,
             pcInputId = everyInput.firstOrNull { InputLabels.samePort(it.port, settings.pcInput) }?.inputId,
             tunerId = tunerId,
             pcWallpaper = pc?.host?.let { host -> snapshot?.wallpaper?.let { FeedUrls.wallpaper(host, it) } },
+            pcTiles = pcTiles,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), TvHomeState())
 
