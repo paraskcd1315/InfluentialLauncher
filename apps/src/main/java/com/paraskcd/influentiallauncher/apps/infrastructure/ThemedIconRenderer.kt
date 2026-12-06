@@ -13,6 +13,7 @@ import android.graphics.RadialGradient
 import android.graphics.Shader
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
+import android.os.Build
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.scale
@@ -61,11 +62,11 @@ internal object ThemedIconRenderer {
 
     private fun shapeOf(icon: Drawable, sizePx: Int): Pair<Bitmap, Int> {
         val adaptive = icon as? AdaptiveIconDrawable
-        val layer = adaptive?.monochrome ?: adaptive?.foreground
+        val layer = adaptive?.monochromeLayer ?: adaptive?.foreground
         return if (layer != null) {
             val source = layer.mutate().toBitmap(sizePx, sizePx)
             val shape = silhouette(source)
-            if (shape == null && adaptive?.monochrome == null) {
+            if (shape == null && adaptive?.monochromeLayer == null) {
                 val iconSize = (sizePx * PlainIconScale).roundToInt()
                 val composite = silhouette(icon.toBitmap(iconSize, iconSize))
                 (composite ?: source) to (if (composite != null) iconSize else sizePx)
@@ -164,3 +165,6 @@ internal object ThemedIconRenderer {
     private fun luminance(pixel: Int): Float =
         (RedWeight * Color.red(pixel) + GreenWeight * Color.green(pixel) + BlueWeight * Color.blue(pixel)) / ChannelMax
 }
+
+private val AdaptiveIconDrawable.monochromeLayer: Drawable?
+    get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) monochrome else null

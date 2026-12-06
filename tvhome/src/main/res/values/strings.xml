@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvhome_title">InfluentialTV</string>
+    <string name="tvhome_row_pinned">Pinned · hold OK on a tile to pin or unpin it</string>
+    <string name="tvhome_row_tv">TV</string>
+    <string name="tvhome_row_apps">Apps</string>
+    <string name="tvhome_row_watch">Watch on the PC</string>
+    <string name="tvhome_row_subscriptions">New from your subscriptions</string>
+    <string name="tvhome_row_games">Games on the PC</string>
+    <string name="tvhome_row_library">Steam library · not installed</string>
+    <string name="tvhome_live_tv">Live TV</string>
+    <string name="tvhome_settings">Settings</string>
+    <string name="tvhome_pc_not_paired">Open CouchRemote under Apps and pair your PC to see its tiles here.</string>
+    <string name="tvhome_pc_no_input">Open CouchRemote under Apps and pick the PC\'s input to open its tiles from here.</string>
+    <string name="tvhome_pc_unreachable">The PC is not answering. Its tiles come back when it does.</string>
+</resources>

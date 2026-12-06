@@ -38,6 +38,7 @@ includeBuild("../CouchRemote/android") {
 rootProject.name = "InfluentialLauncher"
 include(":app")
 include(":tv")
+include(":tvhome")
 include(":designsystem")
 include(":windowing")
 include(":apps")

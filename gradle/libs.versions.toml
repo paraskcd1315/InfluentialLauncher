@@ -23,8 +23,12 @@ conscrypt = "2.7.0"
 bouncycastle = "1.81"
 tvMinSdk = "31"
 coil = "3.6.3"
+tvMaterial = "1.1.0"
+json = "20260814"
 
 [libraries]
+json = { group = "org.json", name = "json", version.ref = "json" }
+androidx-tv-material = { group = "androidx.tv", name = "tv-material", version.ref = "tvMaterial" }
 coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
 coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
 coil-svg = { group = "io.coil-kt.coil3", name = "coil-svg", version.ref = "coil" }
