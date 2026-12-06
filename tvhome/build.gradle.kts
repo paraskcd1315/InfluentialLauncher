@@ -18,6 +18,7 @@ android {
 dependencies {
     implementation(project(":designsystem"))
     implementation(project(":apps"))
+    implementation(project(":tvwallpaper"))
     implementation(project(":clock"))
     implementation("com.paraskcd.couchremote:link")
     implementation("com.paraskcd.couchremote:remote")
