@@ -16,7 +16,6 @@ import com.paraskcd.influentiallauncher.apps.domain.ports.InstalledApps
 import com.paraskcd.influentiallauncher.tvhome.application.InputLabels
 import com.paraskcd.influentiallauncher.tvhome.application.PcSections
 import com.paraskcd.influentiallauncher.tvhome.application.Pins
-import com.paraskcd.influentiallauncher.tvhome.application.WeatherRelay
 import com.paraskcd.influentiallauncher.tvhome.domain.model.HdmiInput
 import com.paraskcd.influentiallauncher.tvhome.domain.model.LibraryRead
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PcTile
@@ -53,7 +52,6 @@ class TvHomeViewModel @Inject constructor(
     private val library: PcLibrary,
     private val icons: InstalledApps,
     rotation: WallpaperRotation,
-    relay: WeatherRelay,
     val images: ImageLoader,
 ) : AndroidViewModel(application) {
     val wallpaper: StateFlow<Wallpaper?> = rotation.current()
@@ -84,7 +82,6 @@ class TvHomeViewModel @Inject constructor(
 
     init {
         link.start(DeviceName.of(application))
-        relay.start(viewModelScope)
         viewModelScope.launch { link.reachable.filter { it }.collect { refreshLibrary() } }
     }
 

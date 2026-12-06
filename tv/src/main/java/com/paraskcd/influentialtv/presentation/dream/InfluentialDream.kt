@@ -15,6 +15,7 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.paraskcd.influentiallauncher.clock.domain.ports.WallClock
 import com.paraskcd.influentiallauncher.tvwallpaper.application.WallpaperRotation
+import com.paraskcd.influentiallauncher.weather.domain.ports.WeatherSource
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -23,6 +24,8 @@ class InfluentialDream : DreamService(), LifecycleOwner, SavedStateRegistryOwner
     @Inject lateinit var rotation: WallpaperRotation
 
     @Inject lateinit var wallClock: WallClock
+
+    @Inject lateinit var weather: WeatherSource
 
     private val registry = LifecycleRegistry(this)
     private val saved = SavedStateRegistryController.create(this)
@@ -45,7 +48,7 @@ class InfluentialDream : DreamService(), LifecycleOwner, SavedStateRegistryOwner
             decor.setViewTreeLifecycleOwner(this)
             decor.setViewTreeSavedStateRegistryOwner(this)
         }
-        setContentView(ComposeView(this).apply { setContent { DreamScreen(this@InfluentialDream.rotation, this@InfluentialDream.wallClock) } })
+        setContentView(ComposeView(this).apply { setContent { DreamScreen(this@InfluentialDream.rotation, this@InfluentialDream.wallClock, this@InfluentialDream.weather) } })
     }
 
     override fun onDreamingStarted() {
