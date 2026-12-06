@@ -9,6 +9,10 @@ plugins {
 
 android {
     namespace = "com.paraskcd.influentiallauncher.clock"
+
+    defaultConfig {
+        minSdk = libs.versions.tvMinSdk.get().toInt()
+    }
 }
 
 dependencies {

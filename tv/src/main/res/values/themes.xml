@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.InfluentialTV" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/tv_window</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <color name="tv_window">#FF16181D</color>
+</resources>

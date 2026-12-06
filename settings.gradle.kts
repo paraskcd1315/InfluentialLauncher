@@ -27,8 +27,17 @@ dependencyResolutionManagement {
     }
 }
 
+includeBuild("../CouchRemote/android") {
+    dependencySubstitution {
+        listOf("protocol", "link", "remote", "pairing", "designsystem").forEach { module ->
+            substitute(module("com.paraskcd.couchremote:$module")).using(project(":$module"))
+        }
+    }
+}
+
 rootProject.name = "InfluentialLauncher"
 include(":app")
+include(":tv")
 include(":designsystem")
 include(":windowing")
 include(":apps")
