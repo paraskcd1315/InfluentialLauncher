@@ -13,6 +13,8 @@ import com.paraskcd.influentiallauncher.tvhome.domain.model.HdmiInput
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PinnedItem
 import com.paraskcd.influentiallauncher.tvhome.application.InputLabels
 import com.paraskcd.influentiallauncher.tvhome.application.CecTable
+import com.paraskcd.influentiallauncher.tvhome.application.WeatherRelay
+import com.paraskcd.influentiallauncher.weather.domain.model.WeatherCondition
 import com.paraskcd.influentiallauncher.tvhome.domain.model.CecDevice
 import com.paraskcd.influentiallauncher.tvhome.domain.model.TvApp
 import com.paraskcd.influentiallauncher.tvhome.infrastructure.LibraryJson
@@ -176,5 +178,10 @@ class TvHomeLogicTest {
     fun aPortLabelGivesItsNumber() {
         assertEquals(2, InputLabels.portNumber("HDMI 2"))
         assertEquals(null, InputLabels.portNumber("Live TV"))
+    }
+
+    @Test
+    fun everyWeatherConditionHasTheSkyOfTheSameName() {
+        WeatherCondition.entries.forEach { assertEquals(it.name, WeatherRelay.skyOf(it).name) }
     }
 }
