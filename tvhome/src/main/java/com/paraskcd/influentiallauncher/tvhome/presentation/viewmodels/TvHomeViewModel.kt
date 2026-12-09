@@ -34,7 +34,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -72,7 +71,7 @@ class TvHomeViewModel @Inject constructor(
             apps = tvApps,
             inputs = hdmiInputs,
             pins = pins,
-            pinned = Pins.resolve(pins, tvApps, hdmiInputs, pcTiles),
+            pinned = Pins.resolve(pins, tvApps, hdmiInputs, pcTiles, settings.pcInput.takeIf { snapshot == null }),
             pc = PcSections.of(pc != null, settings.pcInput != null, library),
             pcHost = pc?.host,
             pcInputId = everyInput.firstOrNull { InputLabels.samePort(it.port, settings.pcInput) }?.inputId,
@@ -84,7 +83,7 @@ class TvHomeViewModel @Inject constructor(
 
     init {
         link.start(DeviceName.of(application))
-        viewModelScope.launch { link.reachable.filter { it }.collect { refreshLibrary() } }
+        viewModelScope.launch { link.reachable.collect { online -> if (online) refreshLibrary() else forgetLibrary() } }
     }
 
     fun refresh() {
@@ -140,6 +139,12 @@ class TvHomeViewModel @Inject constructor(
         when {
             answer != null -> read.value = LibraryRead.Answered(answer)
             read.value !is LibraryRead.Answered -> read.value = LibraryRead.Failed
+        }
+    }
+
+    private fun forgetLibrary() {
+        if (read.value is LibraryRead.Answered) {
+            read.value = LibraryRead.Failed
         }
     }
 

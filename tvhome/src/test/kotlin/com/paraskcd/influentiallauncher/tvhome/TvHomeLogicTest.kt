@@ -115,6 +115,14 @@ class TvHomeLogicTest {
     }
 
     @Test
+    fun thePcInputLeavesThePinsWhileThePcIsDark() {
+        val pc = HdmiInput("HDMI 2", "com.tcl.tvinput/.TvPassThroughService/HW16", "PC", connected = true)
+
+        assertTrue(Pins.resolve(listOf(Pins.input(pc.port)), emptyList(), listOf(pc), darkPcPort = pc.port).isEmpty())
+        assertEquals(1, Pins.resolve(listOf(Pins.input(pc.port)), emptyList(), listOf(pc), darkPcPort = null).size)
+    }
+
+    @Test
     fun liveTvIsAPin() {
         assertEquals(listOf(PinnedItem.LiveTv(Pins.LIVE_TV)), Pins.resolve(listOf(Pins.LIVE_TV), emptyList(), emptyList()))
     }

@@ -26,14 +26,20 @@ object Pins {
 
     fun toggled(pins: List<String>, pin: String): List<String> = if (pin in pins) pins - pin else pins + pin
 
-    fun resolve(pins: List<String>, apps: List<TvApp>, inputs: List<HdmiInput>, pcTiles: List<PcTile> = emptyList()): List<PinnedItem> = pins.mapNotNull { pin ->
+    fun resolve(
+        pins: List<String>,
+        apps: List<TvApp>,
+        inputs: List<HdmiInput>,
+        pcTiles: List<PcTile> = emptyList(),
+        darkPcPort: String? = null,
+    ): List<PinnedItem> = pins.mapNotNull { pin ->
         when {
             pin == LIVE_TV -> PinnedItem.LiveTv(pin)
             pin.startsWith(APP_PREFIX) -> apps
                 .firstOrNull { it.packageName == pin.removePrefix(APP_PREFIX) }
                 ?.let { PinnedItem.App(pin, it) }
             pin.startsWith(INPUT_PREFIX) -> inputs
-                .firstOrNull { InputLabels.samePort(it.port, pin.removePrefix(INPUT_PREFIX)) && it.shown }
+                .firstOrNull { InputLabels.samePort(it.port, pin.removePrefix(INPUT_PREFIX)) && it.shown && !InputLabels.samePort(it.port, darkPcPort) }
                 ?.let { PinnedItem.Input(pin, it) }
             pin.startsWith(PC_PREFIX) -> pcTiles
                 .firstOrNull { it.id == pin.removePrefix(PC_PREFIX) }
