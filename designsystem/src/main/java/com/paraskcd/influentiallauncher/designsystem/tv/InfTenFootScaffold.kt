@@ -33,10 +33,9 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
-import com.paraskcd.influentiallauncher.designsystem.foundation.LocalInfHaze
-import com.paraskcd.influentiallauncher.designsystem.foundation.infHazeBar
-import com.paraskcd.influentiallauncher.designsystem.foundation.infHazeSource
-import com.paraskcd.influentiallauncher.designsystem.foundation.rememberInfHazeArea
+import com.paraskcd.influentiallauncher.designsystem.foundation.InfFrost
+import com.paraskcd.influentiallauncher.designsystem.foundation.LocalInfFrost
+import com.paraskcd.influentiallauncher.designsystem.foundation.infFrostBar
 import com.paraskcd.influentiallauncher.designsystem.theme.InfGlass
 import com.paraskcd.influentiallauncher.designsystem.theme.InfTheme
 
@@ -51,29 +50,32 @@ fun InfTenFootScaffold(
     list: LazyListState = rememberLazyListState(),
     content: LazyListScope.() -> Unit,
 ) {
-    val tiles = rememberInfHazeArea()
+    val frost = remember { InfFrost() }
     val density = LocalDensity.current
-    BoxWithConstraints(modifier.fillMaxSize().background(InfTheme.colors.bgBase)) {
+    BoxWithConstraints(modifier.fillMaxSize()) {
         val heroHeight = maxHeight - InfTvMetrics.rowsWindow - InfTvMetrics.bottomInset - InfTvMetrics.rowGap
         val heroPx = with(density) { heroHeight.toPx() }
-        val shown by remember(heroPx) {
+        val shown = remember(heroPx) {
             derivedStateOf {
                 if (list.firstVisibleItemIndex > 0) 1f else (list.firstVisibleItemScrollOffset / heroPx * HEADER_RAMP).coerceIn(0f, 1f)
             }
         }
+        val headerShown by remember(shown) { derivedStateOf { shown.value > 0f } }
         val headerPx = with(density) { InfTvMetrics.headerHeight.toPx() }
         Box(Modifier.fillMaxSize()) {
-            Box(Modifier.fillMaxSize().infHazeSource(tiles), content = backdrop)
+            CompositionLocalProvider(LocalInfFrost provides frost) {
+                Box(Modifier.fillMaxSize(), content = backdrop)
+            }
             val edges = remember(density) {
                 with(density) { InfTvPageBringIntoView(InfTvMetrics.headerHeight.toPx(), InfTvMetrics.bottomInset.toPx()) }
             }
-            CompositionLocalProvider(LocalInfHaze provides tiles, LocalBringIntoViewSpec provides edges) {
+            CompositionLocalProvider(LocalInfFrost provides frost, LocalBringIntoViewSpec provides edges) {
                 LazyColumn(
                     state = list,
                     modifier = Modifier
                         .fillMaxSize()
                         .drawWithContent {
-                            if (shown > 0f) clipRect(top = headerPx) { this@drawWithContent.drawContent() } else drawContent()
+                            if (headerShown) clipRect(top = headerPx) { this@drawWithContent.drawContent() } else drawContent()
                         },
                     verticalArrangement = Arrangement.spacedBy(InfTvMetrics.rowGap),
                     contentPadding = PaddingValues(bottom = InfTvMetrics.bottomInset),
@@ -90,8 +92,8 @@ fun InfTenFootScaffold(
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
                 .height(InfTvMetrics.headerHeight)
-                .graphicsLayer { alpha = shown }
-                .infHazeBar(tiles, shown, cutsSource = shown > 0f),
+                .graphicsLayer { alpha = shown.value }
+                .infFrostBar(frost),
         ) {
             Box(
                 Modifier
@@ -110,18 +112,18 @@ fun InfTenFootScaffold(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
-                modifier = Modifier.graphicsLayer { alpha = shown },
+                modifier = Modifier.graphicsLayer { alpha = shown.value },
                 horizontalArrangement = Arrangement.spacedBy(InfTvMetrics.headerGap),
                 verticalAlignment = Alignment.CenterVertically,
                 content = leading,
             )
             Spacer(Modifier.weight(1f))
-            CompositionLocalProvider(LocalInfHaze provides tiles) {
+            CompositionLocalProvider(LocalInfFrost provides frost) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(InfTvMetrics.headerGap),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    trailing(shown > 0f)
+                    trailing(headerShown)
                 }
             }
         }

@@ -81,6 +81,7 @@ private fun PcRowKind.title(): Int = when (this) {
     PcRowKind.Games -> R.string.tvhome_row_games
     PcRowKind.Library -> R.string.tvhome_row_library
     PcRowKind.Ps5 -> R.string.tvhome_row_ps5
+    PcRowKind.Ps5Library -> R.string.tvhome_row_ps5_library
 }
 
 private const val PC_LOADING_KEY = "pc-loading"

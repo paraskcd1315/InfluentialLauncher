@@ -18,8 +18,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Surface
-import com.paraskcd.influentiallauncher.designsystem.foundation.LocalInfHaze
-import com.paraskcd.influentiallauncher.designsystem.foundation.infHazeSurface
+import com.paraskcd.influentiallauncher.designsystem.foundation.LocalInfFrost
+import com.paraskcd.influentiallauncher.designsystem.foundation.infFrostSurface
 import com.paraskcd.influentiallauncher.designsystem.foundation.infSpecularEdge
 import com.paraskcd.influentiallauncher.designsystem.theme.InfTheme
 
@@ -35,8 +35,8 @@ fun InfTvTile(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val colors = InfTheme.colors
-    val area = LocalInfHaze.current.takeIf { background == null }
-    val fill = background ?: if (area != null) Color.Transparent else colors.glassStrongBg
+    val frost = LocalInfFrost.current.takeIf { background == null }
+    val fill = background ?: if (frost != null) Color.Transparent else colors.glassStrongBg
     Surface(
         onClick = onClick,
         onLongClick = onLongClick,
@@ -56,7 +56,7 @@ fun InfTvTile(
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = InfTvMetrics.FOCUS_SCALE),
     ) {
-        val glass = if (area != null) Modifier.infHazeSurface(shape, area, cutsSource = false) else Modifier.infSpecularEdge(shape)
+        val glass = if (frost != null) Modifier.infFrostSurface(shape, frost) else Modifier.infSpecularEdge(shape)
         Box(modifier = Modifier.fillMaxSize().then(glass), contentAlignment = Alignment.Center, content = content)
     }
 }

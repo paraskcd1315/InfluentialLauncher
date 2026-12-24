@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
 import dev.chrisbanes.haze.HazeInput
@@ -23,6 +24,7 @@ import com.paraskcd.influentiallauncher.designsystem.theme.InfTheme
 
 @Composable
 fun Modifier.infPanelSurface(shape: Shape, blurred: Boolean): Modifier {
+    LocalInfFrost.current?.let { return infFrostSurface(shape, it) }
     LocalInfHaze.current?.let { return infHazeSurface(shape, it) }
     val alpha = if (blurred) InfGlass.panelAlphaBlurred else InfGlass.panelAlphaSolid
     return this
@@ -38,6 +40,14 @@ fun Modifier.infHazeSurface(shape: Shape, area: InfHazeArea, alpha: Float = 1f, 
 @Composable
 fun Modifier.infHazeBar(area: InfHazeArea, alpha: Float = 1f, cutsSource: Boolean = true): Modifier =
     this.infHazeBlur(area, alpha, rounded = false, shape = null, cutsSource = cutsSource)
+
+@Composable
+fun Modifier.infFrostSurface(shape: Shape, frost: InfFrost): Modifier =
+    this.then(InfFrostElement(frost, shape, panelBase().copy(alpha = InfGlass.hazeTintAlpha))).infPanelEdge(shape)
+
+@Composable
+fun Modifier.infFrostBar(frost: InfFrost): Modifier =
+    this.then(InfFrostElement(frost, RectangleShape, panelBase().copy(alpha = InfGlass.hazeTintAlpha)))
 
 @Composable
 private fun Modifier.infHazeBlur(area: InfHazeArea, alpha: Float, rounded: Boolean, shape: Shape?, cutsSource: Boolean = true): Modifier {

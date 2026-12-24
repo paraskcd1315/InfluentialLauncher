@@ -3,12 +3,9 @@
 
 package com.paraskcd.influentiallauncher.tvhome.presentation.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
@@ -22,7 +19,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -39,7 +35,6 @@ import com.paraskcd.influentiallauncher.tvhome.domain.model.PcTile
 import com.paraskcd.influentiallauncher.tvhome.infrastructure.FeedUrls
 import com.paraskcd.influentiallauncher.tvhome.presentation.utils.TvHomeMetrics
 import com.paraskcd.influentiallauncher.tvhome.presentation.utils.TilePlates
-import com.paraskcd.influentiallauncher.designsystem.tv.InfTvMetrics
 
 private const val OPAQUE = 0xFF000000L
 
@@ -74,7 +69,6 @@ fun PcTileCard(
         if (pinned) PinBadge(Modifier.align(Alignment.TopEnd))
         if (onArt) {
             TileFaces(host, tile.id, faces, tile.title, images, opacity, onShown = { shown = it })
-            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = InfTvMetrics.TILE_SHADE_ALPHA)))
         }
         Column(
             modifier = Modifier.padding(TvHomeMetrics.titlePadding),
@@ -88,8 +82,8 @@ fun PcTileCard(
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
                     modifier = Modifier
-                        .sizeIn(maxWidth = TvHomeMetrics.logoMaxWidth, maxHeight = TvHomeMetrics.logoMaxHeight)
-                        .alpha(opacity),
+                        .sizeIn(maxWidth = TvHomeMetrics.logoMaxWidth, maxHeight = TvHomeMetrics.logoMaxHeight),
+                    alpha = opacity,
                 )
             }
             Text(

@@ -16,6 +16,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +50,7 @@ import com.paraskcd.influentiallauncher.tvhome.application.ArtTwins
 import com.paraskcd.influentiallauncher.tvhome.infrastructure.FeedUrls
 import com.paraskcd.influentiallauncher.tvhome.presentation.utils.TilePlates
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import com.paraskcd.influentiallauncher.tvhome.presentation.components.AppTile
 import com.paraskcd.influentiallauncher.tvhome.presentation.components.LabelTile
 import com.paraskcd.influentiallauncher.tvhome.presentation.components.LocalTvAppIcons
@@ -71,6 +73,7 @@ fun TvHomeScreen(homePresses: Int = 0, viewModel: TvHomeViewModel = hiltViewMode
     val firstTile = remember { FocusRequester() }
     var focusPlaced by remember { mutableStateOf(false) }
     var focusArt by remember { mutableStateOf<String?>(null) }
+    var settledArt by remember { mutableStateOf<String?>(null) }
     var artTwin by remember { mutableStateOf<PcTile?>(null) }
     val appsLoaded = state.apps.isNotEmpty()
     val clearArt = Modifier.onFocusChanged {
@@ -106,15 +109,22 @@ fun TvHomeScreen(homePresses: Int = 0, viewModel: TvHomeViewModel = hiltViewMode
             }
         }
     }
-    LaunchedEffect(artTwin, state.pcHost) {
-        val twin = artTwin ?: return@LaunchedEffect
+    LaunchedEffect(state.pcHost) {
         val host = state.pcHost ?: return@LaunchedEffect
-        val slots = TilePlates.faceSlots(twin)
-        var index = 0
-        while (slots.isNotEmpty()) {
-            focusArt = FeedUrls.art(host, slots[index], twin.id)
-            delay(TvHomeMetrics.FACE_EVERY_MS)
-            index = (index + 1) % slots.size
+        snapshotFlow { artTwin }.collectLatest { twin ->
+            val slots = twin?.let(TilePlates::faceSlots).orEmpty()
+            var index = 0
+            while (twin != null && slots.isNotEmpty()) {
+                focusArt = FeedUrls.art(host, slots[index], twin.id)
+                delay(TvHomeMetrics.FACE_EVERY_MS)
+                index = (index + 1) % slots.size
+            }
+        }
+    }
+    LaunchedEffect(Unit) {
+        snapshotFlow { focusArt }.collectLatest { wanted ->
+            delay(TvHomeMetrics.ART_SETTLE_MS)
+            settledArt = wanted
         }
     }
     BackHandler { }
@@ -145,9 +155,9 @@ fun TvHomeScreen(homePresses: Int = 0, viewModel: TvHomeViewModel = hiltViewMode
             )
         }
         CompositionLocalProvider(LocalTvAppIcons provides icons) {
-            val art = focusArt
             InfTenFootScaffold(
                 backdrop = {
+                    val art = settledArt
                     WallpaperBackdrop(
                         image = if (art != null) BackdropImage(art, viewModel.images) else wallpaper?.let { BackdropImage(it.url) },
                     )

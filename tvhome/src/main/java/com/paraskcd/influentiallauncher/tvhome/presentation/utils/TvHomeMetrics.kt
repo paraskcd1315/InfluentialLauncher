@@ -3,7 +3,11 @@
 
 package com.paraskcd.influentiallauncher.tvhome.presentation.utils
 
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.unit.dp
+import com.paraskcd.influentiallauncher.designsystem.tv.InfTvMetrics
 
 object TvHomeMetrics {
     val titlePadding = 8.dp
@@ -19,6 +23,7 @@ object TvHomeMetrics {
     val heroWeatherGap = 20.dp
     val labelIconSize = 20.dp
     val iconLabelGap = 6.dp
+    val tileShade = ColorFilter.tint(Color.Black.copy(alpha = InfTvMetrics.TILE_SHADE_ALPHA), BlendMode.SrcAtop)
     const val NOT_INSTALLED_OPACITY = 0.55f
     const val TITLE_MAX_LINES = 2
     const val FOCUS_SETTLE_FRAMES = 2
@@ -26,4 +31,5 @@ object TvHomeMetrics {
     const val FACE_EVERY_MS = 8_000L
     const val FACE_LEAD_MS = 1_000L
     const val FACE_FADE_MS = 600
+    const val ART_SETTLE_MS = 350L
 }

@@ -11,7 +11,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.ContentScale
 import coil3.ImageLoader
 import coil3.compose.AsyncImage
@@ -45,7 +44,9 @@ fun TileFaces(
             imageLoader = images,
             contentDescription = title,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize().alpha(opacity),
+            modifier = Modifier.fillMaxSize(),
+            alpha = opacity,
+            colorFilter = TvHomeMetrics.tileShade,
         )
     }
 }

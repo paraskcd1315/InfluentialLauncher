@@ -8,7 +8,8 @@ enum class PcRowKind(val wire: String) {
     Subscriptions("subscriptions"),
     Games("games"),
     Library("library"),
-    Ps5("ps5");
+    Ps5("ps5"),
+    Ps5Library("ps5library");
 
     companion object {
         fun of(wire: String): PcRowKind? = entries.firstOrNull { it.wire == wire }
