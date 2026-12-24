@@ -211,4 +211,13 @@ class TvHomeLogicTest {
         assertEquals(pictured, ArtTwins.of(app, listOf(bare, pictured)))
         assertNull(ArtTwins.of(app, listOf(bare)))
     }
+
+    @Test
+    fun aPs5GameWithSeveralAccountsAsksAndNamesTheChosenOne() {
+        val tile = LibraryJson.parse("""{"rows":[{"kind":"ps5","tiles":[{"id":"ps5:PPSA00001","title":"Game","subtitle":null,"installed":true,"background":null,"art":[],"accounts":[{"id":"a","name":"Main","detail":"61 h played"},{"id":"b","name":"Other","detail":null}]}]}],"accent":null,"accentDeep":null}""").rows.single().tiles.single()
+
+        assertTrue(tile.asksAccount)
+        assertEquals("ps5:PPSA00001@b", tile.openedWith(tile.accounts[1]).id)
+        assertTrue(tile.openedWith(tile.accounts[1]).onPs5)
+    }
 }

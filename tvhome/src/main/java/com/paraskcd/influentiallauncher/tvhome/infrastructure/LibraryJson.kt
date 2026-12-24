@@ -3,6 +3,7 @@
 
 package com.paraskcd.influentiallauncher.tvhome.infrastructure
 
+import com.paraskcd.influentiallauncher.tvhome.domain.model.PcAccount
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PcLibrarySnapshot
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PcRow
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PcRowKind
@@ -21,6 +22,9 @@ object LibraryJson {
     private const val BACKGROUND = "background"
     private const val ART = "art"
     private const val FACES = "faces"
+    private const val ACCOUNTS = "accounts"
+    private const val NAME = "name"
+    private const val DETAIL = "detail"
     private const val ACCENT = "accent"
     private const val ACCENT_DEEP = "accentDeep"
     private const val WALLPAPER = "wallpaper"
@@ -48,7 +52,10 @@ object LibraryJson {
         background = json.text(BACKGROUND),
         art = json.getJSONArray(ART).let { slots -> List(slots.length(), slots::getString).toSet() },
         faces = json.optInt(FACES),
+        accounts = json.optJSONArray(ACCOUNTS)?.objects().orEmpty().map(::account),
     )
+
+    private fun account(json: JSONObject) = PcAccount(json.getString(ID), json.getString(NAME), json.text(DETAIL))
 
     private fun JSONObject.text(name: String): String? = if (isNull(name)) null else getString(name)
 

@@ -19,6 +19,7 @@ import com.paraskcd.influentiallauncher.tvhome.application.PcSections
 import com.paraskcd.influentiallauncher.tvhome.application.Pins
 import com.paraskcd.influentiallauncher.tvhome.domain.model.HdmiInput
 import com.paraskcd.influentiallauncher.tvhome.domain.model.LibraryRead
+import com.paraskcd.influentiallauncher.tvhome.domain.model.PcAccount
 import com.paraskcd.influentiallauncher.tvhome.domain.model.PcTile
 import com.paraskcd.influentiallauncher.tvhome.domain.model.TvApp
 import com.paraskcd.influentiallauncher.tvhome.domain.ports.HdmiInputs
@@ -34,6 +35,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
@@ -82,6 +84,11 @@ class TvHomeViewModel @Inject constructor(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), TvHomeState())
 
+    private val askingAccount = MutableStateFlow<PcTile?>(null)
+
+    /** The game that waits for the person to choose an account. */
+    val asking: StateFlow<PcTile?> = askingAccount.asStateFlow()
+
     init {
         link.start(DeviceName.of(application))
         viewModelScope.launch { link.reachable.collect { online -> if (online) refreshLibrary() else forgetLibrary() } }
@@ -113,6 +120,19 @@ class TvHomeViewModel @Inject constructor(
     }
 
     fun openPcTile(tile: PcTile) {
+        if (tile.asksAccount) askingAccount.value = tile else open(tile)
+    }
+
+    fun chooseAccount(account: PcAccount) {
+        askingAccount.value?.let { open(it.openedWith(account)) }
+        askingAccount.value = null
+    }
+
+    fun cancelAccount() {
+        askingAccount.value = null
+    }
+
+    private fun open(tile: PcTile) {
         viewModelScope.launch {
             val settings = store.settings.first()
             val port = if (tile.onPs5) settings.ps5Input else settings.pcInput

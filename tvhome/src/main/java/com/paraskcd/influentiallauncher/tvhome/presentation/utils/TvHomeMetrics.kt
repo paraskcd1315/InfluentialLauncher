@@ -10,6 +10,11 @@ import androidx.compose.ui.unit.dp
 import com.paraskcd.influentiallauncher.designsystem.tv.InfTvMetrics
 
 object TvHomeMetrics {
+    val pickerWidth = 420.dp
+    val pickerRowHeight = 64.dp
+    val pickerGap = 14.dp
+    val pickerPadding = 32.dp
+    const val PICKER_SCRIM_ALPHA = 0.86f
     val titlePadding = 8.dp
     val logoTitleGap = 6.dp
     val logoMaxWidth = 170.dp

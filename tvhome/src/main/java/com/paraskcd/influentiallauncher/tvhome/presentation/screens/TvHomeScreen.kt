@@ -51,6 +51,7 @@ import com.paraskcd.influentiallauncher.tvhome.infrastructure.FeedUrls
 import com.paraskcd.influentiallauncher.tvhome.presentation.utils.TilePlates
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import com.paraskcd.influentiallauncher.tvhome.presentation.components.AccountPicker
 import com.paraskcd.influentiallauncher.tvhome.presentation.components.AppTile
 import com.paraskcd.influentiallauncher.tvhome.presentation.components.LabelTile
 import com.paraskcd.influentiallauncher.tvhome.presentation.components.LocalTvAppIcons
@@ -70,6 +71,7 @@ fun TvHomeScreen(homePresses: Int = 0, viewModel: TvHomeViewModel = hiltViewMode
     val wallpaper by viewModel.wallpaper.collectAsStateWithLifecycle()
     val statusModel: StatusBarViewModel = hiltViewModel()
     val status by statusModel.status.collectAsStateWithLifecycle()
+    val asking by viewModel.asking.collectAsStateWithLifecycle()
     val firstTile = remember { FocusRequester() }
     var focusPlaced by remember { mutableStateOf(false) }
     var focusArt by remember { mutableStateOf<String?>(null) }
@@ -140,6 +142,7 @@ fun TvHomeScreen(homePresses: Int = 0, viewModel: TvHomeViewModel = hiltViewMode
     }
     LaunchedEffect(homePresses) {
         if (homePresses > 0) {
+            viewModel.cancelAccount()
             list.scrollToItem(0)
             repeat(TvHomeMetrics.FOCUS_SETTLE_FRAMES) { withFrameNanos { } }
             runCatching { firstTile.requestFocus() }
@@ -262,6 +265,7 @@ fun TvHomeScreen(homePresses: Int = 0, viewModel: TvHomeViewModel = hiltViewMode
                 )
             }
         }
+        asking?.let { AccountPicker(it, onChoose = viewModel::chooseAccount, onCancel = viewModel::cancelAccount) }
     }
 }
 
