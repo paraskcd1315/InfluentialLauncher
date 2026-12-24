@@ -13,4 +13,5 @@
     <string name="tvhome_pc_not_paired">Open CouchRemote under Apps and pair your PC to see its tiles here.</string>
     <string name="tvhome_pc_no_input">Open CouchRemote under Apps and pick the PC\'s input to open its tiles from here.</string>
     <string name="tvhome_pc_unreachable">The PC is not answering. Its tiles come back when it does.</string>
+    <string name="tvhome_row_ps5">PlayStation 5</string>
 </resources>

@@ -3,6 +3,8 @@
 
 package com.paraskcd.influentiallauncher.tvhome.domain.model
 
+import com.paraskcd.couchremote.protocol.domain.ProtocolConstants
+
 data class PcTile(
     val id: String,
     val title: String,
@@ -11,4 +13,6 @@ data class PcTile(
     val background: String?,
     val art: Set<String>,
     val faces: Int = 0,
-)
+) {
+    val onPs5: Boolean get() = id.startsWith(ProtocolConstants.PS5_TILE_PREFIX)
+}

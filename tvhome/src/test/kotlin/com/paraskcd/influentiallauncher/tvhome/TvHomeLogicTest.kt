@@ -53,6 +53,15 @@ class TvHomeLogicTest {
     }
 
     @Test
+    fun aPs5RowIsReadAndItsTilesBelongToThePs5() {
+        val rows = LibraryJson.parse("""{"rows":[{"kind":"ps5","tiles":[{"id":"ps5:PPSA00001","title":"Game","subtitle":null,"installed":true,"background":null,"art":[]}]}],"accent":null,"accentDeep":null}""").rows
+
+        assertEquals(PcRowKind.Ps5, rows.single().kind)
+        assertTrue(rows.single().tiles.single().onPs5)
+        assertFalse(LibraryJson.parse(json).rows[0].tiles[0].onPs5)
+    }
+
+    @Test
     fun aPairedPcWithAnAnswerIsReady() {
         val library = LibraryJson.parse(json)
 

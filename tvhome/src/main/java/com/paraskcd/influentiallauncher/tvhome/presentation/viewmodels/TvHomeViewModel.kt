@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import coil3.ImageLoader
 import com.paraskcd.couchremote.link.application.LinkClient
 import com.paraskcd.couchremote.link.domain.ports.SettingsStore
+import com.paraskcd.couchremote.remote.domain.TvInputs
 import com.paraskcd.couchremote.remote.infrastructure.DeviceName
 import com.paraskcd.influentiallauncher.apps.domain.model.AppId
 import com.paraskcd.influentiallauncher.apps.domain.ports.InstalledApps
@@ -93,6 +94,7 @@ class TvHomeViewModel @Inject constructor(
             allInputs.value = all
             tuner.value = withContext(Dispatchers.IO) { hdmi.tuner() }
             learnPcInput(all)
+            learnPs5Input(all)
             refreshLibrary()
         }
     }
@@ -112,10 +114,12 @@ class TvHomeViewModel @Inject constructor(
 
     fun openPcTile(tile: PcTile) {
         viewModelScope.launch {
-            val port = store.settings.first().pcInput
-            val input = allInputs.value.firstOrNull { InputLabels.samePort(it.port, port) }?.inputId ?: return@launch
+            val settings = store.settings.first()
+            val port = if (tile.onPs5) settings.ps5Input else settings.pcInput
+            val input = allInputs.value.firstOrNull { InputLabels.samePort(it.port, port) }?.inputId
+            if (input == null && !tile.onPs5) return@launch
             link.openTile(tile.id)
-            inputs.switchTo(input)
+            input?.let(inputs::switchTo)
         }
     }
 
@@ -129,6 +133,12 @@ class TvHomeViewModel @Inject constructor(
         if (store.settings.first().pcInput != null || !link.reachable.value) return
         val live = inputs.filter { it.connected }
         if (live.size == 1) store.savePcInput(live.single().port)
+    }
+
+    private suspend fun learnPs5Input(inputs: List<HdmiInput>) {
+        if (store.settings.first().ps5Input != null) return
+        val port = inputs.firstOrNull { it.name?.let(TvInputs::isPs5) == true }?.port ?: return
+        TvInputs.labelOf(port)?.let { store.savePs5Input(it) }
     }
 
     private fun TvApp.id() = AppId(packageName, activityName)
